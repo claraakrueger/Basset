@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="de" class="no-js">
-<script>document.documentElement.className="js";try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}window.scrollTo(0,0)</script>
+<script>
+function unsand(){document.documentElement.classList.remove("sandy");var t=document.getElementById("tc");if(t)t.setAttribute("content","#eef0f2");}
+document.documentElement.className="js sandy";try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}window.scrollTo(0,0)</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Willkommen in Berlin, Basset 🚄</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#eef0f2">
+<meta name="theme-color" content="#e3dacd" id="tc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Special+Elite&display=swap" rel="stylesheet">
@@ -94,10 +96,11 @@ footer a{color:inherit}
 
 /* passport intro */
 body.locked{overflow:hidden;height:100svh}
-.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;
+.intro{position:fixed;top:-120px;bottom:-120px;left:0;right:0;padding:120px 0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;
 background:#ece3d3 url(img/sand.jpg) center/cover no-repeat;transition:opacity .9s ease,visibility 0s linear .9s}
 .intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .no-js .intro{display:none}
+html.sandy,html.sandy body{background:#e3dacd url(img/sand.jpg) center/cover no-repeat fixed}
 .pp{position:relative;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;outline:none;border:0}
 .pp:focus-visible .front{box-shadow:0 22px 46px rgba(15,22,38,.42),0 0 0 3px rgba(52,64,92,.45)}
 .pp-stage{position:relative;width:min(80vw,340px,calc(64vh * 250 / 352));aspect-ratio:250/352;perspective:1400px;animation:ppfloat 3.6s ease-in-out infinite}
@@ -435,7 +438,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
   window.addEventListener("load", top0);
   function finish(){
     top0();
-    intro.classList.add("gone");
+    intro.classList.add("gone"); unsand();
     document.body.classList.remove("locked");
     music.classList.add("show");
     setTimeout(() => { intro.style.display = "none"; }, 800);
@@ -447,7 +450,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     intro.classList.add("opening");
     if (reduce) { document.body.classList.add("go"); finish(); return; }
     const later = (fn, ms) => setTimeout(function run(){ if (window.__lbIsOpen && window.__lbIsOpen()) { setTimeout(run, 250); return; } fn(); }, ms);
-    later(() => { top0(); intro.classList.add("gone"); document.body.classList.add("go"); }, 2900);
+    later(() => { top0(); intro.classList.add("gone"); unsand(); document.body.classList.add("go"); }, 2900);
     later(() => { document.body.classList.remove("locked"); music.classList.add("show"); top0(); }, 3500);
     later(() => { intro.style.display = "none"; }, 3750);
   }
