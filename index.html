@@ -215,6 +215,10 @@ transform:rotate(-11deg);text-align:center;font-family:var(--mono);line-height:1
 .pp{touch-action:none}
 .front{position:absolute}
 .front .sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}
+/* glare lives only on the closed front cover: fade it out as soon as opening starts and keep it hidden afterwards */
+.front .sheen,.front .sheen i{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front .sheen{opacity:1;transition:opacity .28s ease}
+.intro.opening .front .sheen{opacity:0;transition:opacity .28s ease}
 .front .sheen i{position:absolute;left:-35%;top:-30%;width:170%;height:160%;display:block;will-change:transform,opacity;opacity:.7;
 background:radial-gradient(ellipse 62% 48% at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.62) 32%,rgba(255,255,255,.26) 58%,rgba(255,255,255,0) 80%),linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.42) 47%,rgba(255,255,255,.5) 52%,rgba(255,255,255,0) 70%);mix-blend-mode:soft-light;transform:translate3d(0,0,0)}
 @keyframes idlesway{0%,100%{transform:rotateX(1.5deg) rotateY(-5deg)}50%{transform:rotateX(-1.5deg) rotateY(5deg)}}
