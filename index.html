@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Willkommen in Berlin, Basset ✈️</title>
+<title>Willkommen in Berlin, Basset 🚄</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#eef0f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,10 +28,11 @@ background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#eef0f2 55%,#e3e6e9 100
 .clouds span:nth-child(3){width:150px;height:40px;top:40%;left:-160px;animation-duration:36s;animation-delay:-20s}
 @keyframes drift{to{transform:translateX(calc(100vw + 340px))}}
 .sky{position:absolute;inset:0;pointer-events:none;z-index:1}
-.plane{position:absolute;width:64px;height:64px;left:0;top:0;offset-path:path("M -70 60 C 200 50, 140 400, 215 600 L 260 600");offset-rotate:auto;animation:land 3.2s cubic-bezier(.45,.05,.35,1) .3s forwards;offset-distance:0%}
-@keyframes land{to{offset-distance:100%}}
-.runway{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#d9dce0,#c9cdd2)}
-.runway:before{content:"";position:absolute;left:0;right:0;top:56px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 28px,transparent 28px 56px)}
+.train{position:absolute;width:230px;height:auto;left:50%;bottom:72px;transform:translateX(calc(-50% - 100vw - 260px));animation:arrive 3.4s cubic-bezier(.15,.55,.25,1) .3s forwards;filter:drop-shadow(0 6px 6px rgba(40,50,60,.18))}
+@keyframes arrive{to{transform:translateX(-50%)}}
+.runway{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#e2e5e8,#d3d7db)}
+.runway:before{content:"";position:absolute;left:0;right:0;top:44px;height:10px;background:repeating-linear-gradient(90deg,#9ea3a9 0 6px,transparent 6px 22px)}
+.runway:after{content:"";position:absolute;left:0;right:0;top:44px;height:3px;background:linear-gradient(90deg,#8c9196,#d9dcdf,#8c9196);box-shadow:0 7px 0 #8c9196}
 .hero-inner{position:relative;z-index:2;margin-bottom:150px;opacity:0;transform:translateY(14px);animation:fadeup 1s ease 3.2s forwards}
 @keyframes fadeup{to{opacity:1;transform:none}}
 .kicker{font-size:12px;letter-spacing:.3em;color:var(--mut)}
@@ -85,17 +86,17 @@ footer{margin-top:34px;font-size:10px;color:#9aa0a6;text-align:center;line-heigh
 footer a{color:inherit}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.plane{offset-distance:100%}.hero-inner,.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.train{transform:translateX(-50%)}.hero-inner,.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="clouds"><span></span><span></span><span></span></div>
-  <div class="sky"><svg class="plane" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d838a"/><stop offset=".45" stop-color="#e6e8ea"/><stop offset="1" stop-color="#6c7177"/></linearGradient></defs><path fill="url(#sg)" d="M8 46h80l9 4-9 4H8l-4-4zM42 47h20L36 10h-8zM42 53h20L36 90h-8zM10 47h10l-8-17H6zM10 53h10l-8 17H6z"/></svg></div>
+  <div class="sky"><img class="train" src="img/train.png" alt="" aria-hidden="true"></div>
   <div class="runway"></div>
   <div class="hero-inner">
-    <div class="kicker">FLUG BRE → BER · GELANDET</div>
-    <h1><span class="silver-text">Willkommen in Berlin,</span><br>Basset! ✈️</h1>
+    <div class="kicker">ZUG BRE → BER · ANGEKOMMEN</div>
+    <h1><span class="silver-text">Willkommen in Berlin,</span><br>Basset! 🚄</h1>
     <p class="sub">Dein Boarding Pass ist bestätigt.</p>
     <span class="landed">ARRIVAL · 24.04.2027</span>
   </div>
@@ -107,7 +108,7 @@ footer a{color:inherit}
       <div class="bp">BOARDING PASS</div>
       <div class="route">
         <div><div class="code">BRE</div><div class="city">BREMEN</div></div>
-        <div class="mid"><i></i><svg viewBox="0 0 100 100"><path d="M8 46h80l9 4-9 4H8l-4-4zM42 47h20L36 10h-8zM42 53h20L36 90h-8zM10 47h10l-8-17H6zM10 53h10l-8 17H6z"/></svg><i></i></div>
+        <div class="mid"><i></i><img src="img/train-dark.png" alt="Zug" style="width:54px;height:auto"><i></i></div>
         <div style="text-align:right"><div class="code">BER</div><div class="city">BERLIN</div></div>
       </div>
     </div>
@@ -156,9 +157,6 @@ footer a{color:inherit}
 </main>
 
 <script>
-// fit the landing path to the screen
-(function(){const hero=document.querySelector(".hero"),p=document.querySelector(".plane");const w=hero.clientWidth,h=hero.clientHeight,gy=h-92;
-p.style.offsetPath=`path("M -70 60 C ${w*0.55} 40, ${w*0.3} ${h*0.5}, ${w*0.5} ${gy} L ${w*0.62} ${gy}")`;})();
 // countdown to 24.04.2027 20:00 Europe/Berlin (CEST = UTC+2)
 const target = Date.UTC(2027, 3, 24, 18, 0, 0);
 const pad = n => String(n).padStart(2, "0");
