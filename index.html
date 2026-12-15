@@ -95,12 +95,15 @@ h2{font-family:var(--serif);font-size:24px;margin:var(--sec-gap) 0 var(--head-ga
 footer{margin-top:34px;font-size:10px;color:#9aa0a6;text-align:center;line-height:1.5;font-family:system-ui,sans-serif}
 footer a{color:inherit}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+/* "Unsere Reise" section + rail/train stay hidden until the first real user scroll after the reveal */
+html.js:not(.static) body:not(.scrolled) .late{opacity:0!important;transform:translateY(16px)!important;pointer-events:none}
+html.js body.scrolled .late{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
 .reveal.on{opacity:1;transform:none}
 
 /* passport intro */
 body.locked{overflow:hidden;height:100svh}
-.intro{position:fixed;top:-120px;bottom:-120px;left:0;right:0;padding:120px 0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;
-background:#ece3d3 url(img/sand.jpg) center/cover no-repeat;transition:opacity .9s ease,visibility 0s linear .9s}
+.intro{position:fixed;top:0;bottom:auto;left:0;right:0;height:100vh;height:100lvh;min-height:100%;padding:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;
+background:#e3dacd url(img/sand.jpg) center/cover no-repeat fixed;transition:opacity .9s ease,visibility 0s linear .9s}
 .intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .intro.flythrough{background:transparent;transition:none}
 .intro.flythrough .pp,.intro.flythrough .iticket,.intro.flythrough .hint{opacity:0!important;transition:none!important}
@@ -211,7 +214,9 @@ transform:rotate(-11deg);text-align:center;font-family:var(--mono);line-height:1
 .tilt.live{transition:transform .12s linear}
 .pp{touch-action:none}
 .front{position:absolute}
-.front .sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(60% 45% at var(--sx,24%) var(--sy,10%),rgba(255,255,255,.55),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 75%);mix-blend-mode:soft-light;opacity:.9}
+.front .sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}
+.front .sheen i{position:absolute;left:-35%;top:-30%;width:170%;height:160%;display:block;will-change:transform,opacity;opacity:.7;
+background:radial-gradient(ellipse 62% 48% at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.62) 32%,rgba(255,255,255,.26) 58%,rgba(255,255,255,0) 80%),linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.42) 47%,rgba(255,255,255,.5) 52%,rgba(255,255,255,0) 70%);mix-blend-mode:soft-light;transform:translate3d(0,0,0)}
 @keyframes idlesway{0%,100%{transform:rotateX(1.5deg) rotateY(-5deg)}50%{transform:rotateX(-1.5deg) rotateY(5deg)}}
 /* idle sway is driven by rAF (see tilt code) so it never jumps when toggled */
 /* stamps slam */
@@ -288,7 +293,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
             <span><span class="f-top foil">PASSPORT</span><span class="f-sub foil">BERLIN&ensp;·&ensp;2027</span></span>
             <img class="f-crest" src="img/crest-silver.png" alt="">
             <span class="f-name foil">BASSET'S TRAVEL</span>
-            <span class="sheen"></span>
+            <span class="sheen"><i></i></span>
           </span>
           <span class="face back"><span class="lp-top"><img class="map" src="img/map-white.png" alt=""></span><span class="lp">
             <span class="pp-prints">
@@ -362,8 +367,8 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
     </div>
   </section>
 
-  <h2 class="reveal">Unsere Reise</h2>
-  <div class="journey" id="journey">
+  <h2 class="reveal late">Unsere Reise</h2>
+  <div class="journey late" id="journey">
   <div class="jtrack" id="jtrack" aria-hidden="true">
     <span class="end t">BREMEN</span>
     <div class="line"></div><div class="done"></div>
@@ -424,13 +429,13 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
   </article>
   </div>
 
-  <h2 class="reveal">Noch bis zum Konzert</h2>
-  <div class="count reveal" id="cd" aria-live="polite">
+  <h2 class="reveal late">Noch bis zum Konzert</h2>
+  <div class="count reveal late" id="cd" aria-live="polite">
     <div><b id="d">–</b><span>TAGE</span></div><div><b id="h">–</b><span>STD</span></div><div><b id="m">–</b><span>MIN</span></div><div><b id="s">–</b><span>SEK</span></div>
   </div>
-  <p class="cd-cap" id="cdcap">Sa 24.04.2027 · 20:00 Uhr</p>
+  <p class="cd-cap late" id="cdcap">Sa 24.04.2027 · 20:00 Uhr</p>
 
-  <section class="msg reveal">
+  <section class="msg reveal late">
     <img src="img/crest-silver3.png" alt="">
     <div class="script">Merry Christmas,<br>Clara x</div>
   </section>
@@ -482,6 +487,20 @@ tick(); setInterval(tick, 1000);
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
 document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("on"));
 if (new URLSearchParams(location.search).has("static")) document.querySelectorAll(".reveal").forEach(el => el.classList.add("on"));
+// keep "Unsere Reise", the rail and the train hidden until the first real user scroll after the reveal
+(function(){
+  const root = document.documentElement;
+  if (new URLSearchParams(location.search).has("static")) { root.classList.add("static"); return; }
+  let userInput = false, touchY = null, done = false;
+  const revealed = () => document.body.classList.contains("go") && !document.body.classList.contains("locked");
+  function show(){ if (done) return; done = true; root.classList.add("scrolled"); document.body.classList.add("scrolled"); }
+  function check(){ if (!done && userInput && revealed() && window.scrollY > 10) show(); }
+  window.addEventListener("scroll", () => { check(); }, { passive: true });
+  window.addEventListener("wheel", e => { if (e.deltaY > 0) { userInput = true; setTimeout(check, 50); } }, { passive: true });
+  window.addEventListener("touchstart", e => { touchY = e.touches[0] ? e.touches[0].clientY : null; }, { passive: true });
+  window.addEventListener("touchmove", e => { if (touchY !== null && e.touches[0] && touchY - e.touches[0].clientY > 4) { userInput = true; setTimeout(check, 50); } }, { passive: true });
+  window.addEventListener("keydown", e => { if (["ArrowDown", "PageDown", "End", " ", "Spacebar"].includes(e.key)) { userInput = true; setTimeout(check, 80); } });
+})();
 
 // passport intro + music
 (function(){
@@ -528,7 +547,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
 (function(){
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = document.getElementById("intro"), pp = document.getElementById("pp");
-  const tilt = document.getElementById("tilt"), sheen = document.querySelector(".front .sheen");
+  const tilt = document.getElementById("tilt"), sheen = document.querySelector(".front .sheen"), glare = document.querySelector(".front .sheen i");
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 
   // 1. tilt (one rAF loop drives idle sway + drag tilt, so nothing jumps when states change)
@@ -555,7 +574,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     }
     curX = x; curY = y;
     tilt.style.transform = "rotateX(" + x.toFixed(3) + "deg) rotateY(" + y.toFixed(3) + "deg)";
-    if (sheen) { sheen.style.setProperty("--sx", (24 + y * 4.5).toFixed(1) + "%"); sheen.style.setProperty("--sy", (10 - x * 4.5).toFixed(1) + "%"); }
+    if (glare) { glare.style.transform = "translate3d(" + (y * 3.2).toFixed(2) + "%," + (-x * 4.5).toFixed(2) + "%,0)"; glare.style.opacity = (0.66 + 0.14 * Math.cos((swayPhase / 7000) * Math.PI * 2) - 0.012 * y).toFixed(3); }
     rafId = requestAnimationFrame(tick);
   }
   function startLoop(){ if (!rafId && tilt && !reduce) { lastNow = 0; rafId = requestAnimationFrame(tick); } }
