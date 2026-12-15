@@ -27,13 +27,13 @@ body{background:var(--bg);color:var(--ink);font-family:var(--mono);-webkit-font-
 .hero{position:relative;min-height:76svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 18px 40px;
 background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#eef0f2 55%,#e3e6e9 100%);overflow:hidden}
 .clouds{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.cl{position:absolute;height:auto;filter:drop-shadow(0 6px 8px rgba(60,70,85,.12));will-change:transform}
-.cl1{width:132px;top:9%;left:-22px;opacity:.95;animation:cldrift 26s ease-in-out infinite alternate}
-.cl2{width:84px;top:24%;right:-10px;opacity:.85;animation:cldrift 32s ease-in-out infinite alternate-reverse}
-.cl3{width:62px;top:3.5%;left:44%;opacity:.75;animation:cldrift 38s ease-in-out infinite alternate}
-.cl4{width:104px;top:30%;left:-40px;opacity:.6;animation:cldrift 44s ease-in-out infinite alternate-reverse}
-@keyframes cldrift{from{transform:translateX(-8px)}to{transform:translateX(14px)}}
-@media (prefers-reduced-motion:reduce){.cl{animation:none!important}}
+.cl{position:absolute;height:auto;filter:drop-shadow(0 6px 8px rgba(60,70,85,.12));will-change:transform;animation:drift linear infinite}
+.cl1{width:132px;top:9%;left:-150px;opacity:.95;animation-duration:22s}
+.cl2{width:84px;top:24%;left:-100px;opacity:.85;animation-duration:30s;animation-delay:-12s}
+.cl3{width:62px;top:3.5%;left:-80px;opacity:.75;animation-duration:36s;animation-delay:-20s}
+.cl4{width:104px;top:30%;left:-120px;opacity:.6;animation-duration:28s;animation-delay:-16s}
+@keyframes drift{to{transform:translateX(calc(100vw + 340px))}}
+@media (prefers-reduced-motion:reduce){.cl{animation:none!important}.cl1{left:-22px}.cl2{left:auto;right:-10px}.cl3{left:44%}.cl4{left:-40px}}
 .sky{position:absolute;inset:0;pointer-events:none;z-index:1}
 .train{position:absolute;width:230px;height:auto;left:50%;bottom:72px;transform:translateX(calc(-50% - 100vw - 260px));filter:drop-shadow(0 6px 6px rgba(40,50,60,.18))}
 html.js .go .train{animation:arrive 3.4s cubic-bezier(.15,.55,.25,1) .3s forwards}
@@ -48,8 +48,8 @@ html.js .go .hero-inner{animation:fadeup .8s ease 1.6s forwards}
 .kicker{font-size:12px;letter-spacing:.3em;color:var(--mut)}
 h1{font-family:var(--serif);font-size:38px;line-height:1.1;margin:10px 0 8px}
 .sub{font-size:15px;color:var(--mut)}
-.landed{display:inline-block;margin-top:14px;border:1.5px solid var(--navy);color:var(--navy);padding:7px 14px 5px;border-radius:999px;font-size:12px;line-height:1;letter-spacing:.2em;transform:rotate(-4deg)}
-@supports (text-box:trim-both cap alphabetic){.landed{padding-top:6px;padding-bottom:6px;text-box:trim-both cap alphabetic}}
+.landed{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;border:1.5px solid var(--navy);color:var(--navy);height:27px;padding:0 14px;border-radius:999px;font-size:12px;line-height:1;letter-spacing:.2em;transform:rotate(-4deg)}
+.pt{display:block;line-height:1;transform:translateY(var(--pdy,1.5px))}
 /* boarding pass card */
 .pass{position:relative;margin:-60px auto 0;z-index:3;background:var(--card);border-radius:18px;box-shadow:0 12px 34px rgba(30,40,60,.13);overflow:hidden}
 .pass-top{padding:18px 20px 16px;border-bottom:2px dashed var(--line);position:relative}
@@ -70,7 +70,7 @@ h2{font-family:var(--serif);font-size:24px;margin:40px 0 14px;text-align:center}
 .stop{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(30,40,60,.09);margin-bottom:18px}
 .stop img{display:block;width:100%;height:210px;object-fit:cover}
 .stop .body{padding:16px 18px 18px}
-.tag{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:10px;letter-spacing:.22em;background:var(--silver);padding:6px calc(10px - .22em) 6px 10px;border-radius:999px;color:#22262a}
+.tag{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:10px;letter-spacing:.22em;background:var(--silver);height:23px;padding:0 calc(10px - .22em) 0 10px;border-radius:999px;color:#22262a}
 .stop h3{font-family:var(--serif);font-size:22px;margin:10px 0 6px}
 .stop p{font-size:14px;line-height:1.55;color:#3a3f45}
 .concert-visual{position:relative;height:200px;background:#1c1f24;overflow:hidden}
@@ -151,19 +151,14 @@ box-shadow:0 18px 40px rgba(20,28,44,.22),inset 0 0 0 1px rgba(120,128,136,.14);
 .hint{margin-top:52px;font-size:13px;letter-spacing:.26em;color:#3f3427;text-transform:uppercase;padding:7px 14px 6px 18px;border-radius:999px;background:rgba(255,251,244,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(92,68,40,.10);text-shadow:0 1px 0 rgba(255,255,255,.6);animation:hintpulse 2s ease-in-out infinite;transition:opacity .3s}
 @keyframes hintpulse{0%,100%{opacity:.55}50%{opacity:1}}
 .intro.opening .hint{opacity:0!important;animation:none}
-.motion-btn{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#5a4a36;padding:6px 12px 5px 14px;border-radius:999px;border:1px solid rgba(92,68,40,.28);background:rgba(255,251,244,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .3s}
-.intro.opening .motion-btn{opacity:0;pointer-events:none}
 /* music control */
 .music{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);
 background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(52,64,92,.14);border-radius:999px;padding:6px 14px 6px 6px;
 box-shadow:0 10px 28px rgba(30,40,60,.18);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .6s ease .3s,transform .6s ease .3s}
 .music.show{opacity:1;transform:none;pointer-events:auto}
-.mbtn{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#1b1e24;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12)}
-.disc{position:absolute;inset:2px;border-radius:50%;overflow:hidden;animation:spin 5s linear infinite;animation-play-state:paused;
-background:repeating-radial-gradient(circle,#1b1e24 0 1px,#262a31 1px 2px)}
-.disc img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:.92}
-.disc:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.0) 0 2px,rgba(255,255,255,.10) 2px 3px);box-shadow:inset 0 0 0 2px rgba(15,17,22,.55),inset 0 0 0 3px rgba(255,255,255,.10);pointer-events:none}
-.disc:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#15181d;box-shadow:0 0 0 2.5px rgba(230,232,235,.85),0 0 0 3.5px rgba(20,22,28,.6)}
+.mbtn{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#dfe2e5;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 1.5px rgba(255,255,255,.95),0 0 0 2.5px rgba(150,157,165,.55)}
+.disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;animation:spin 5s linear infinite;animation-play-state:paused;background:#cfd3d7}
+.disc img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:50%}
 .music.playing .disc{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
 .micon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(15,18,26,.38);transition:opacity .25s}
@@ -216,38 +211,51 @@ transform:rotate(9deg);text-align:center;font-family:var(--mono);line-height:1.2
 .intro.opening .visa{animation:slam .55s cubic-bezier(.2,.8,.3,1.1) 1.5s both, ink .7s ease 1.5s both}
 .landed{--r0:-4deg}
 html.js .go .landed.slam{animation:slam .6s cubic-bezier(.2,.8,.3,1.1) .1s both}
-/* tear-off stub */
-.pass{overflow:visible}
-.pass-top{border-radius:18px 18px 0 0}
-.stub-zone{position:relative;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#fbf6ec,#f3ebdd);overflow:hidden}
-.stub-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left;padding:6px 16px 6px 22px}
-.stub-msg .gm{font-family:var(--script);font-size:34px;color:#34405c;line-height:1.1}
-.stub-msg small{font-size:8px;letter-spacing:.14em;color:#7a7166}
-.stub{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 16px;background:var(--silver);border-top:2px dashed rgba(255,255,255,.75);border-radius:0 0 18px 18px;
-cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;transition:transform .45s cubic-bezier(.2,.8,.3,1),opacity .45s ease}
-.stub:before,.stub:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
-.stub:before{left:-12px}.stub:after{right:-12px}
-.stub.drag{transition:none;cursor:grabbing}
-.stub.torn{transform:translate(38%,120%) rotate(16deg)!important;opacity:0;pointer-events:none}
-.stub .sl{font-size:10px;letter-spacing:.2em;color:#2f343a}
-.stub .sv{font-size:14px;color:#1e2226;margin-top:2px}
-.stub .bars{flex:1;height:30px;max-width:150px;background:repeating-linear-gradient(90deg,#2b3036 0 2px,transparent 2px 4px,#2b3036 4px 7px,transparent 7px 9px,#2b3036 9px 10px,transparent 10px 14px);opacity:.8}
-.stub .tear-hint{position:absolute;right:14px;top:50%;margin-top:-8px;display:none;font-size:9px;letter-spacing:.14em;color:#3c4248;background:#fff;border-radius:999px;padding:2px 7px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.stub-reset{position:absolute;right:10px;bottom:6px;border:1px solid rgba(52,64,92,.35);background:rgba(255,255,255,.8);color:#34405c;border-radius:999px;font:inherit;font-size:10px;letter-spacing:.12em;padding:4px 9px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s .3s}
-.pass.torn .stub-reset{opacity:1;pointer-events:auto}
+
+/* intro boarding ticket (tear-off) */
+.intro.opening .pp{transform:translateY(-9svh);transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.iticket{position:absolute;left:50%;top:calc(50% + 19svh);width:min(86vw,336px);transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:6;
+transition:opacity .55s ease 1.2s,transform .6s cubic-bezier(.2,.7,.3,1) 1.2s}
+.intro.opening .iticket{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.intro.leaving .iticket{opacity:0;transition:opacity .35s ease}
+.itcard{position:relative;display:flex;height:92px;border-radius:14px;filter:drop-shadow(0 12px 18px rgba(92,68,40,.30))}
+.itmain{flex:1;background:var(--silver);border-radius:14px 0 0 14px;padding:10px 16px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:4px 10px;text-align:left;color:#1e2226;position:relative}
+.itmain .itk{grid-column:1/3;font-size:9.5px;letter-spacing:.26em;color:#2f343a}
+.itmain .itn{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1;letter-spacing:.04em}
+.itmain .itr{grid-column:1/3;display:flex;align-items:baseline;gap:8px;font-size:11px;letter-spacing:.12em;color:#2b3036}
+.itmain .itr b{font-family:var(--serif);font-size:20px;letter-spacing:.02em;color:#1e2226}
+.itmain .itd{position:absolute;right:14px;top:11px;font-size:10px;letter-spacing:.12em;color:#2f343a}
+.itstub{position:relative;width:84px;border:0;padding:0;font:inherit;color:#1e2226;background:var(--silver);border-radius:0 14px 14px 0;border-left:2px dashed rgba(40,46,54,.5);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;
+transition:transform .5s cubic-bezier(.2,.7,.3,1),opacity .5s ease}
+.itstub:before,.itstub:after{content:"";position:absolute;left:-9px;width:14px;height:14px;border-radius:50%;background:#e4dccd;box-shadow:inset 0 1px 2px rgba(92,68,40,.18)}
+.itstub:before{top:-7px}.itstub:after{bottom:-7px}
+.itstub.drag{transition:none;cursor:grabbing}
+.itstub.torn{transform:translate(var(--tx,80%),95%) rotate(var(--tr,20deg))!important;opacity:0;pointer-events:none}
+.itstub .itbars{display:block;width:52px;height:34px;background:repeating-linear-gradient(90deg,#2b3036 0 2px,transparent 2px 4px,#2b3036 4px 6px,transparent 6px 9px,#2b3036 9px 10px,transparent 10px 13px);opacity:.82}
+.itstub .its{font-size:8px;letter-spacing:.14em;color:#2f343a}
+.ithint{margin-top:14px;text-align:center;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#3f3427;animation:hintpulse 2s ease-in-out infinite}
+.ithint span{display:inline-block;padding:6px 12px 5px 15px;border-radius:999px;background:rgba(255,251,244,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(92,68,40,.10)}
+.iticket.done .ithint{opacity:0;animation:none;transition:opacity .3s}
+/* photo strip flies to the viewer */
+.flypb{position:fixed!important;margin:0!important;z-index:70;pointer-events:none;transform-origin:50% 50%;transform:rotate(-4deg);
+box-shadow:0 2px 3px rgba(30,40,60,.10),0 10px 22px rgba(30,40,60,.20);transition:transform .95s cubic-bezier(.22,.7,.2,1),box-shadow .95s ease,opacity .45s ease;
+will-change:transform;backface-visibility:hidden}
+.flypb.front{box-shadow:0 6px 10px rgba(30,30,40,.18),0 30px 60px rgba(30,30,40,.38)}
+.flypb.out{opacity:0}
+.pb.lifted,.intro.flying .tape{visibility:hidden}
 /* journey track */
-.jtrack{position:relative;height:64px;margin:4px 26px 22px}
-.jtrack .line{position:absolute;left:0;right:0;top:30px;border-top:3px dotted #b4b9bf}
-.jtrack .done{position:absolute;left:0;top:29px;height:4px;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#8c9196,#34405c);border-radius:2px}
-.jtrack .mk{position:absolute;top:22px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:2px solid #a7acb2;transition:background .4s,border-color .4s,box-shadow .4s,transform .4s}
-.jtrack .mk span{position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;letter-spacing:.1em;color:#6a7077;transition:color .4s}
-.jtrack .mk.up span{top:auto;bottom:22px}
-.jtrack .mk.lit{background:#34405c;border-color:#34405c;box-shadow:0 0 0 5px rgba(52,64,92,.14);transform:scale(1.08)}
-.jtrack .mk.lit span{color:#34405c}
-.jtrack .jt{position:absolute;top:8px;left:calc(var(--p,0) * 100%);width:40px;margin-left:-20px;will-change:left}
-.jtrack .jt img{display:block;width:100%;height:auto}
-.jtrack .end{position:absolute;top:4px;font-size:9px;letter-spacing:.16em;color:#8a9097}
-.jtrack .end.l{left:0}.jtrack .end.r{right:0}
+.journey{position:relative;padding:16px 0 16px 22px;margin-left:-12px}
+.jtrack{position:absolute;left:0;top:0;bottom:0;width:22px;pointer-events:none}
+.jtrack .line{position:absolute;left:11px;top:58px;bottom:58px;border-left:3px dotted #b4b9bf}
+.jtrack .done{position:absolute;left:10px;top:58px;width:4px;height:calc(var(--p,0) * (100% - 116px));background:linear-gradient(180deg,#8c9196,#34405c);border-radius:2px}
+.jtrack .mk{position:absolute;left:4px;top:var(--m,50%);margin-top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #a7acb2;transition:background .4s,border-color .4s,box-shadow .4s,transform .4s}
+.jtrack .mk.lit{background:#34405c;border-color:#34405c;box-shadow:0 0 0 4px rgba(52,64,92,.14);transform:scale(1.08)}
+.jtrack .jt{position:absolute;left:12px;top:calc(58px + var(--p,0) * (100% - 116px));width:0;height:0}
+.jtrack .jt svg{position:absolute;left:-7px;top:-17px;width:14px;height:36px;display:block;filter:drop-shadow(0 1px 2px rgba(30,40,60,.35))}
+.jtrack .end{position:absolute;left:11px;font-size:7.5px;letter-spacing:.12em;color:#7a8087;writing-mode:vertical-rl;transform:translateX(-50%)}
+.jtrack .end.t{top:14px;transform:translateX(-50%) rotate(180deg)}.jtrack .end.b{bottom:14px}
+.jend{position:absolute;left:12px;transform:translateX(-50%);font-size:8px;letter-spacing:.16em;color:#8a9097;white-space:nowrap}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:80;background:rgba(24,20,16,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;
 opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;touch-action:none}
@@ -293,8 +301,14 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
     </span>
     </span>
     <span class="hint">Tippen zum Öffnen</span>
-    <button type="button" class="motion-btn" id="motionBtn" hidden>Bewegung einschalten</button>
   </button>
+  <div class="iticket" id="iticket">
+    <div class="itcard">
+      <div class="itmain"><span class="itk">BOARDING PASS</span><span class="itd">24.04.2027</span><span class="itn">BASSET</span><span class="itr"><b>BRE</b> → <b>BER</b><span>· 1 PERSON</span></span></div>
+      <button type="button" class="itstub" id="itstub" aria-label="Ticket abreißen zum Einsteigen"><span class="itbars" aria-hidden="true"></span><span class="its">BRE → BER</span></button>
+    </div>
+    <div class="ithint" aria-hidden="true"><span>Abreißen zum Einsteigen →</span></div>
+  </div>
 </div>
 <header class="hero">
   <div class="clouds" aria-hidden="true">
@@ -309,7 +323,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
     <div class="kicker">ZUG BRE → BER · NEXT STOP: BERLIN</div>
     <h1><span class="silver-text">Willkommen in Berlin,</span><br>Basset! 🚄</h1>
     <p class="sub">Dein Boarding Pass ist bestätigt.</p>
-    <span class="landed">ARRIVAL · 24.04.2027</span>
+    <span class="landed"><span class="pt">ARRIVAL · 24.04.2027</span></span>
   </div>
 </header>
 
@@ -329,30 +343,22 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
       <div><div class="lab">STOP 01</div><div class="val">Omah Lay</div></div>
       <div><div class="lab">STOP 02</div><div class="val">Tropical Islands</div></div>
     </div>
-    <div class="stub-zone" id="stubzone">
-      <div class="stub-msg" aria-hidden="true"><span class="gm">Gute Reise, Basset</span><small>STREIFEN ZUR SEITE WISCHEN →</small></div>
-      <div class="stub" id="stub">
-        <div><div class="sl">BOARDING PASS</div><div class="sv">BASSET · BRE → BER</div></div>
-        <div class="bars" aria-hidden="true"></div>
-        
-      </div>
-      <button class="stub-reset" id="stubreset" type="button">↺ Zurückkleben</button>
-    </div>
   </section>
 
   <h2 class="reveal">Deine Reise</h2>
-  <div class="jtrack reveal" id="jtrack" aria-hidden="true">
-    <span class="end l">BREMEN</span><span class="end r">BERLIN</span>
+  <div class="journey" id="journey">
+  <div class="jtrack" id="jtrack" aria-hidden="true">
+    <span class="end t">BREMEN</span>
     <div class="line"></div><div class="done"></div>
-    <span class="mk" id="mk1" style="left:36%"><span>STOP 01</span></span>
-    <span class="mk" id="mk2" style="left:74%"><span>STOP 02</span></span>
-    <span class="jt"><img src="img/train-dark.png" alt=""></span>
+    <span class="mk" id="mk1"></span>
+    <span class="mk" id="mk2"></span>
+    <span class="jt"><svg viewBox="0 0 20 52" aria-hidden="true"><rect x="2.5" y="1.5" width="15" height="49" rx="7" fill="#34405c"/><rect x="4.5" y="3.5" width="11" height="45" rx="5.5" fill="#4a5878"/><path d="M5.5 10 Q10 5.5 14.5 10 L14.5 13 L5.5 13 Z" fill="#dfe4ea"/><rect x="5.5" y="17" width="9" height="4" rx="1.5" fill="#cfd6df"/><rect x="5.5" y="24" width="9" height="4" rx="1.5" fill="#cfd6df"/><rect x="5.5" y="31" width="9" height="4" rx="1.5" fill="#cfd6df"/><rect x="5.5" y="38" width="9" height="4" rx="1.5" fill="#cfd6df"/><circle cx="10" cy="46.5" r="1.6" fill="#e8c98a"/></svg></span>
+    <span class="end b">BERLIN</span>
   </div>
-
   <article class="stop reveal">
     <div class="concert-visual"><img src="img/omah-lay-performing.jpg" alt="Omah Lay singt auf der Bühne" loading="lazy"></div>
     <div class="body">
-      <span class="tag">STOP 01</span>
+      <span class="tag"><span class="pt">STOP 01</span></span>
       <h3 style="margin-bottom:2px">Omah Lay</h3>
       <p class="tour" style="font-family:var(--serif);font-style:italic;font-size:17px;margin:0 0 8px;color:#34405c">Clarity Of Mind Tour</p>
       <p>Samstag, 24.04.2027 · 20:00 Uhr<br>Uber Eats Music Hall, Berlin</p>
@@ -362,11 +368,12 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
   <article class="stop reveal">
     <img src="img/tropical-islands.jpg" alt="Palmen, Sandstrand und türkisfarbene Lagune unter der Glaskuppel im Tropical Islands" loading="lazy" style="object-position:50% 42%">
     <div class="body">
-      <span class="tag">STOP 02</span>
+      <span class="tag"><span class="pt">STOP 02</span></span>
       <h3>Tropical Islands</h3>
       <p>Eine Auszeit in den Tropen – Lagune, Palmen und Sandstrand unter der riesigen Kuppel.<br><b>Gutschein für 2 Personen inkl. Übernachtung im Zelt</b><br>Gültig 14.01.2027 – 30.12.2028</p>
     </div>
   </article>
+  </div>
 
   <h2 class="reveal">Noch bis zum Konzert</h2>
   <div class="count reveal" id="cd" aria-live="polite">
@@ -386,7 +393,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
 <audio id="song" preload="auto" loop playsinline src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/be/78/90be78ba-81db-42bc-4d01-667e1db33dff/mzaf_3254929250083259432.plus.aac.p.m4a"></audio>
 <div class="music" id="music" role="group" aria-label="Musik">
   <button class="mbtn" id="mbtn" type="button" aria-label="Musik pausieren">
-    <span class="disc"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/ff/1f/c8ff1f28-54db-8c3a-91b1-8042173223c2/093624841319_02.jpg/300x300bb.jpg" alt="" width="300" height="300"></span>
+    <span class="disc"><img src="img/player-omah.jpg" alt="" width="240" height="240"></span>
     <span class="micon" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
   </button>
   <div class="mtext">
@@ -453,11 +460,18 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     try { const p = song.play(); if (p && p.catch) p.catch(()=>{}); } catch(e) {}
     intro.classList.add("opening");
     if (reduce) { document.body.classList.add("go"); finish(); return; }
-    const later = (fn, ms) => setTimeout(function run(){ if (window.__lbIsOpen && window.__lbIsOpen()) { setTimeout(run, 250); return; } fn(); }, ms);
-    later(() => { top0(); intro.classList.add("gone"); unsand(); document.body.classList.add("go"); }, 2900);
-    later(() => { document.body.classList.remove("locked"); music.classList.add("show"); top0(); }, 3500);
-    later(() => { intro.style.display = "none"; }, 3750);
+    // stay open until the boarding ticket is torn off (see intro ticket code)
+    [1, 2, 3, 4].forEach(i => { const im = new Image(); im.src = "img/strip-" + i + "-lg.jpg"; });
   }
+  let continued = false;
+  window.__bassetContinue = function(){
+    if (continued) return;
+    if (window.__lbIsOpen && window.__lbIsOpen()) { setTimeout(window.__bassetContinue, 250); return; }
+    continued = true;
+    top0(); intro.classList.add("gone"); unsand(); document.body.classList.add("go");
+    setTimeout(() => { document.body.classList.remove("locked"); music.classList.add("show"); top0(); }, 600);
+    setTimeout(() => { intro.style.display = "none"; }, 950);
+  };
   pp.addEventListener("click", open);
   intro.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   intro.setAttribute("tabindex", "-1");
@@ -471,7 +485,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 
   // 1. tilt
-  let tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, moved = false, orient = false, baseB = null, baseG = null, idleTimer = null;
+  let tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, moved = false, idleTimer = null;
   function apply(x, y, live){
     if (!tilt || reduce) return;
     tilt.classList.toggle("live", !!live);
@@ -480,7 +494,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     if (sheen) { sheen.style.setProperty("--sx", (24 + y * 4.5).toFixed(1) + "%"); sheen.style.setProperty("--sy", (10 - x * 4.5).toFixed(1) + "%"); }
   }
   function idle(on){ if (tilt && !reduce) tilt.classList.toggle("idle", on); }
-  function wakeIdleLater(){ clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (!dragging && !orient) { apply(0,0); idle(true); } }, 2500); }
+  function wakeIdleLater(){ clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (!dragging) { apply(0,0); idle(true); } }, 2500); }
   if (tilt && !reduce) {
     idle(true);
     pp.addEventListener("pointerdown", e => { dragging = true; moved = false; sx = e.clientX; sy = e.clientY; idle(false); });
@@ -489,43 +503,12 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
       const dx = e.clientX - sx, dy = e.clientY - sy;
       if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
       if (!moved) return;
-      orient = false;
       apply(clamp(-dy / 9, -9, 9), clamp(dx / 9, -9, 9), true);
     });
     const endDrag = () => { if (!dragging) return; dragging = false; apply(0, 0); wakeIdleLater(); };
     pp.addEventListener("pointerup", endDrag); pp.addEventListener("pointercancel", endDrag); pp.addEventListener("pointerleave", endDrag);
     // suppress the click that follows a drag so a drag doesn't open the passport
     pp.addEventListener("click", e => { if (moved) { moved = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
-    function onOrient(e){
-      if (e.beta == null || e.gamma == null || dragging || intro.classList.contains("opening")) return;
-      if (baseB == null) { baseB = e.beta; baseG = e.gamma; }
-      orient = true; idle(false);
-      apply(clamp((e.beta - baseB) / 3, -9, 9), clamp((e.gamma - baseG) / 3, -9, 9), true);
-    }
-    // iOS 13+: permission only from a user gesture. Ask on the first tap (which also opens the passport); no popup before that.
-    function enableOrient(){
-      try {
-        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-          DeviceOrientationEvent.requestPermission().then(st => { if (st === "granted") window.addEventListener("deviceorientation", onOrient); }).catch(() => {});
-        } else if ("DeviceOrientationEvent" in window) {
-          window.addEventListener("deviceorientation", onOrient);
-        }
-      } catch (err) {}
-    }
-    const mb = document.getElementById("motionBtn");
-    const needsPerm = typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
-    if (mb && needsPerm) {
-      mb.hidden = false;
-      mb.addEventListener("click", e => {
-        e.stopPropagation();
-        DeviceOrientationEvent.requestPermission().then(st => {
-          if (st === "granted") { window.addEventListener("deviceorientation", onOrient); mb.textContent = "Handy bewegen ✓"; setTimeout(() => { mb.style.opacity = "0"; }, 1600); }
-          else { mb.textContent = "Bewegung nicht erlaubt"; }
-        }).catch(() => { mb.textContent = "Bewegung nicht verfügbar"; });
-      });
-    }
-    pp.addEventListener("click", enableOrient, { once: true });
-    if (!(typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") && "DeviceOrientationEvent" in window) window.addEventListener("deviceorientation", onOrient);
   }
 
   // 3. stamps: hero ARRIVAL pill slams when it scrolls into view
@@ -535,40 +518,34 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     o.observe(landed);
   } else if (landed) landed.classList.add("slam");
 
-  // 2. tear-off stub
-  const stub = document.getElementById("stub"), zone = document.getElementById("stubzone"), reset = document.getElementById("stubreset"), pass = stub && stub.closest(".pass");
-  if (stub) {
-    let sd = false, x0 = 0, y0 = 0, dx = 0, horiz = false;
-    const tear = () => { stub.classList.remove("drag"); stub.classList.add("torn"); pass.classList.add("torn"); };
-    const snap = () => { stub.classList.remove("drag"); stub.style.transform = ""; };
-    stub.addEventListener("pointerdown", e => { if (stub.classList.contains("torn")) return; sd = true; horiz = false; x0 = e.clientX; y0 = e.clientY; dx = 0; });
-    stub.addEventListener("pointermove", e => {
-      if (!sd) return;
-      dx = e.clientX - x0; const dy = e.clientY - y0;
-      if (!horiz && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { horiz = true; stub.classList.add("drag"); try { stub.setPointerCapture(e.pointerId); } catch (err) {} }
-      if (horiz) { e.preventDefault(); stub.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 30).toFixed(2) + "deg)"; }
-    });
-    const up = () => { if (!sd) return; sd = false; if (!horiz) return; if (Math.abs(dx) > stub.offsetWidth * 0.35) tear(); else snap(); };
-    stub.addEventListener("pointerup", up); stub.addEventListener("pointercancel", up);
-    reset.addEventListener("click", () => { stub.classList.remove("torn"); stub.style.transform = ""; pass.classList.remove("torn"); });
-  }
-
-  // 4. train on scroll through "Deine Reise"
+  // 4. train on scroll along the side of "Deine Reise"
   const jt = document.getElementById("jtrack"), mk1 = document.getElementById("mk1"), mk2 = document.getElementById("mk2");
-  const stops = document.querySelectorAll("article.stop");
+  const stops = document.querySelectorAll(".journey article.stop");
   if (jt && stops.length >= 2) {
-    let ticking = false;
+    let ticking = false, m1 = .3, m2 = .75;
+    const layout = () => {
+      const jr = jt.getBoundingClientRect(), h = jr.height - 116;
+      const c1 = stops[0].getBoundingClientRect(), c2 = stops[1].getBoundingClientRect();
+      const y1 = c1.top + Math.min(c1.height / 2, 110) - jr.top - 58;
+      const y2 = c2.top + Math.min(c2.height / 2, 110) - jr.top - 58;
+      m1 = clamp(y1 / Math.max(1, h), 0, 1); m2 = clamp(y2 / Math.max(1, h), 0, 1);
+      mk1.style.setProperty("--m", (58 + m1 * h).toFixed(1) + "px");
+      mk2.style.setProperty("--m", (58 + m2 * h).toFixed(1) + "px");
+    };
     const upd = () => {
       ticking = false;
       const vh = window.innerHeight;
       const a = stops[0].getBoundingClientRect(), b = stops[1].getBoundingClientRect();
-      const start = a.top + window.scrollY - vh * 0.85, end = b.top + window.scrollY - vh * 0.35;
+      const start = a.top + window.scrollY - vh * 0.85, end = b.bottom + window.scrollY - vh * 0.55;
       const p = clamp((window.scrollY - start) / Math.max(1, end - start), 0, 1);
       jt.style.setProperty("--p", p.toFixed(3));
-      mk1.classList.toggle("lit", p >= 0.36); mk2.classList.toggle("lit", p >= 0.74);
+      mk1.classList.toggle("lit", p >= m1 - 0.005); mk2.classList.toggle("lit", p >= m2 - 0.005);
     };
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
-    window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); upd();
+    const rel = () => { layout(); upd(); };
+    window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", rel); window.addEventListener("load", rel);
+    stops.forEach(st => st.querySelectorAll("img").forEach(im => im.addEventListener("load", rel)));
+    rel(); setTimeout(rel, 1200);
   }
 
   // 5. photo strip lightbox
@@ -594,6 +571,65 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     lb.addEventListener("pointerup", lup); lb.addEventListener("pointercancel", lup);
     document.addEventListener("keydown", e => { if (!lbOpen) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowRight") go(idx + 1); if (e.key === "ArrowLeft") go(idx - 1); });
   }
+})();
+// ---------- intro ticket tear-off + photo strip flight ----------
+(function(){
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const intro = document.getElementById("intro"), ticket = document.getElementById("iticket"), stub = document.getElementById("itstub");
+  if (!intro || !ticket || !stub) return;
+  let sd = false, x0 = 0, y0 = 0, dx = 0, horiz = false, torn = false;
+  function cont(){ if (window.__bassetContinue) window.__bassetContinue(); }
+  function flyStrip(){
+    const pb = document.querySelector(".pb");
+    if (reduce || !pb) { cont(); return; }
+    const r = pb.getBoundingClientRect();
+    const w = pb.offsetWidth, h = pb.offsetHeight;
+    if (!w || !r.width) { cont(); return; }
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const clone = pb.cloneNode(true);
+    clone.className = "pb flypb";
+    clone.querySelectorAll("img").forEach((im, i) => { im.src = "img/strip-" + (i + 1) + "-lg.jpg"; });
+    clone.style.left = (cx - w / 2) + "px"; clone.style.top = (cy - h / 2) + "px"; clone.style.width = w + "px";
+    intro.appendChild(clone);
+    pb.classList.add("lifted"); intro.classList.add("flying");
+    const targetH = Math.min(window.innerHeight * 0.66, window.innerWidth * 0.8 * h / w);
+    const scale = Math.max(1.5, targetH / h);
+    const dxs = window.innerWidth / 2 - cx, dys = window.innerHeight * 0.48 - cy;
+    void clone.offsetWidth;
+    requestAnimationFrame(() => {
+      clone.classList.add("front");
+      clone.style.transform = "translate(" + dxs.toFixed(1) + "px," + dys.toFixed(1) + "px) perspective(900px) rotateX(7deg) rotate(0deg) scale(" + scale.toFixed(3) + ")";
+    });
+    // flight .95s + hold ~1s = ~1.95s, then fade intro while the strip fades/zooms out
+    setTimeout(() => {
+      if (window.__lbIsOpen && window.__lbIsOpen()) return;
+      clone.classList.add("out");
+      clone.style.transform = "translate(" + dxs.toFixed(1) + "px," + dys.toFixed(1) + "px) scale(" + (scale * 1.08).toFixed(3) + ")";
+      cont();
+      setTimeout(() => clone.remove(), 1000);
+    }, 1950);
+  }
+  function tear(){
+    if (torn) return; torn = true;
+    const dir = dx < 0 ? -1 : 1;
+    stub.style.setProperty("--tx", (dir * 80) + "%"); stub.style.setProperty("--tr", (dir * 20) + "deg");
+    stub.classList.remove("drag"); stub.classList.add("torn"); ticket.classList.add("done");
+    setTimeout(() => { intro.classList.add("leaving"); flyStrip(); }, reduce ? 0 : 520);
+  }
+  stub.addEventListener("pointerdown", e => { if (torn || !intro.classList.contains("opening")) return; sd = true; horiz = false; x0 = e.clientX; y0 = e.clientY; dx = 0; try { stub.setPointerCapture(e.pointerId); } catch (err) {} });
+  stub.addEventListener("pointermove", e => {
+    if (!sd) return;
+    dx = e.clientX - x0; const dy = e.clientY - y0;
+    if (!horiz && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { horiz = true; stub.classList.add("drag"); }
+    if (horiz) { e.preventDefault(); stub.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 12).toFixed(2) + "deg)"; }
+  });
+  const up = e => {
+    if (!sd) return; sd = false;
+    if (!horiz) { if (e.type !== "pointercancel" && Math.abs(dx) < 8) tear(); else stub.style.transform = ""; return; } // plain tap = auto-tear
+    if (Math.abs(dx) > stub.offsetWidth * 0.35) tear(); else { stub.classList.remove("drag"); stub.style.transform = ""; }
+  };
+  stub.addEventListener("pointerup", up); stub.addEventListener("pointercancel", up);
+  stub.addEventListener("click", e => { e.preventDefault(); if (!torn && intro.classList.contains("opening") && e.detail === 0) tear(); }); // keyboard
 })();
 </script>
 </body>
