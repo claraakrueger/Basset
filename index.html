@@ -15,20 +15,15 @@ document.documentElement.className="js sandy";try{if("scrollRestoration" in hist
 <link rel="preload" as="image" href="img/sand.jpg"><link rel="preload" as="image" href="img/strip-1.jpg"><link rel="preload" as="image" href="img/strip-2.jpg"><link rel="preload" as="image" href="img/strip-3.jpg"><link rel="preload" as="image" href="img/strip-4.jpg">
 <style>
 :root{--ink:#24282d;--mut:#6a7077;--line:#c9cdd1;--bg:#f6f7f8;--card:#fff;--navy:#34405c;
---pearl:
-    radial-gradient(120% 90% at 12% 0%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 58%),
-    radial-gradient(80% 120% at 88% 100%,rgba(206,226,246,.50) 0%,rgba(206,226,246,0) 62%),
-    radial-gradient(70% 100% at 62% 8%,rgba(246,214,230,.42) 0%,rgba(246,214,230,0) 60%),
-    radial-gradient(70% 110% at 32% 100%,rgba(214,238,226,.42) 0%,rgba(214,238,226,0) 60%),
-    radial-gradient(50% 80% at 45% 45%,rgba(232,222,246,.35) 0%,rgba(232,222,246,0) 70%),
-    linear-gradient(135deg,#fbfafc 0%,#f5f4f8 50%,#f1f3f7 100%);
-  --silver:var(--pearl);
+--silver:
+    linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.55) 100%),
+    linear-gradient(125deg,#fdfdfd 0%,#f1f2f4 24%,#e3e5e8 44%,#f7f8f9 60%,#e7e9ec 80%,#f4f5f6 100%);
 --serif:"Playfair Display",Georgia,"Times New Roman",serif;--mono:"Special Elite","Courier New",Courier,monospace;--script:"Great Vibes","Snell Roundhand","Brush Script MT",cursive}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{max-width:460px;margin:0 auto;padding:0 18px 100px}
-.silver-text{background:linear-gradient(115deg,#5d6270 0%,#7d7896 28%,#667f8c 52%,#8a7890 76%,#5b6472 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+.silver-text{background:linear-gradient(115deg,#4b5158 0%,#878d94 30%,#585e65 55%,#969ca3 78%,#474d54 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:-200% 0}}
 /* hero */
 .hero{position:relative;min-height:76svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 18px 40px;
@@ -90,9 +85,9 @@ h2{font-family:var(--serif);font-size:24px;margin:var(--sec-gap) 0 var(--head-ga
 .count div{background:var(--card);border-radius:14px;padding:12px 4px;box-shadow:0 6px 18px rgba(30,40,60,.08)}
 .count b{display:block;font-family:var(--serif);font-size:28px}
 .count span{font-size:10px;letter-spacing:.14em;color:var(--mut)}
-.cd-cap{text-align:center;font-size:12px;color:var(--mut);margin-top:10px}
+.cd-cap{text-align:center;font-size:12px;color:var(--mut);margin-top:20px}
 /* message */
-.msg{margin-top:var(--sec-gap);text-align:center;background:var(--card);border-radius:18px;padding:30px 18px;box-shadow:0 8px 24px rgba(30,40,60,.09);position:relative}
+.msg{margin-top:var(--sec-gap);text-align:center;background:var(--card);border-radius:18px;padding:32px 18px 36px;box-shadow:0 8px 24px rgba(30,40,60,.09);position:relative}
 .msg img{width:70px;opacity:.9}
 .msg .script{font-family:var(--script);font-size:46px;color:#4e555c;line-height:1.15;margin-top:6px}
 .heart{display:block;width:30px;height:27px;margin:16px auto 0;animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(40,48,66,.18))}
@@ -107,6 +102,8 @@ body.locked{overflow:hidden;height:100svh}
 .intro{position:fixed;top:-120px;bottom:-120px;left:0;right:0;padding:120px 0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;
 background:#ece3d3 url(img/sand.jpg) center/cover no-repeat;transition:opacity .9s ease,visibility 0s linear .9s}
 .intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+.intro.flythrough{background:transparent;transition:none}
+.intro.flythrough .pp,.intro.flythrough .iticket,.intro.flythrough .hint{opacity:0!important;transition:none!important}
 .no-js .intro{display:none}
 html.sandy body>*:not(.intro):not(.lb):not(script){visibility:hidden}
 html.sandy,html.sandy body{background:#e3dacd url(img/sand.jpg) center/cover no-repeat fixed}
@@ -123,14 +120,13 @@ html.sandy,html.sandy body{background:#e3dacd url(img/sand.jpg) center/cover no-
 box-shadow:0 18px 40px rgba(20,28,44,.22),inset 0 0 0 1px rgba(120,128,136,.14);text-align:center}
 .leaf .rp-top{position:absolute;left:0;right:0;top:0;height:47%;background:#e6e0e4;overflow:hidden}
 .leaf .rp-top img.map{position:absolute;right:0;top:7%;width:200%;height:auto;opacity:.95}
-.leaf .rp-top .bl{position:absolute;left:9%;top:27%;font-family:var(--mono);font-weight:700;font-size:9px;letter-spacing:.1em;color:#34405c;white-space:nowrap}
-.leaf .rp-top .bh{position:absolute;left:3%;top:26.5%;width:13px;height:13px}
+.leaf .rp-top .bl{position:absolute;left:10.6%;top:38.8%;font-family:var(--mono);font-weight:700;font-size:9px;letter-spacing:.1em;color:#34405c;white-space:nowrap}
+.leaf .rp-top .bh{position:absolute;left:4.75%;top:38.6%;width:13px;height:13px}
 .leaf .rp-bot{position:absolute;left:0;right:0;top:47%;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:8% 11% 6%;gap:0}
 .leaf .dl{text-align:left;padding:5px 0 5px;border-bottom:1px dotted #c9bba2}
 .leaf .dl .k{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#62676d}
 .leaf .dl .v{display:block;font-family:var(--mono);font-size:13px;color:#262626;margin-top:1px}
 .leaf .rp-msg{font-family:var(--script);font-size:27px;color:#5f656b;margin-top:12px;line-height:1.1}
-.leaf .rp-train{position:absolute;right:9%;bottom:4%;width:34px;height:auto;opacity:.85}
 .leaf .stamp{position:absolute;left:7%;top:27%;width:80px;height:80px;transform:rotate(-14deg);color:#34405c;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;opacity:.9}
 .leaf .stamp img{position:absolute;inset:0;width:100%;height:100%}
 .leaf .stamp b{font-family:var(--serif);font-weight:700;font-size:7px;letter-spacing:.3em;text-indent:.3em}
@@ -141,7 +137,7 @@ box-shadow:0 18px 40px rgba(20,28,44,.22),inset 0 0 0 1px rgba(120,128,136,.14);
 .face{position:absolute;inset:0;border-radius:6px 14px 14px 6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .front{background:radial-gradient(120% 80% at 22% 8%,#ffffff 0%,#fafbfb 40%,#f1f3f4 100%);
  box-shadow:0 24px 44px rgba(84,62,36,.26),0 3px 8px rgba(84,62,36,.14),inset 0 0 0 1px rgba(120,128,136,.22),inset 5px 0 0 rgba(150,157,164,.10),inset 8px 0 0 rgba(255,255,255,.6);
- display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 18px 30px}
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:44px 18px 44px}
 .front:before{content:none}
 .front:after{content:none}
 .back{transform:rotateY(180deg);border-radius:14px 6px 6px 14px;background:#ffffff;box-shadow:inset 0 0 0 1px rgba(120,128,136,.14)}
@@ -184,23 +180,23 @@ box-shadow:0 10px 28px rgba(30,40,60,.18);opacity:0;transform:translateY(16px);p
 /* left inside page: 4 individual polaroid prints */
 .back .lp{position:absolute;inset:0;z-index:1}
 .pp-prints{position:absolute;inset:0;z-index:2}
-.prt{position:absolute;width:72px;background:linear-gradient(180deg,#ffffff,#faf8f3);padding:3.5px 3.5px 12px;border-radius:1px;
+.prt{position:absolute;width:78px;background:linear-gradient(180deg,#ffffff,#faf8f3);padding:3.5px 3.5px 12px;border-radius:1px;
 box-shadow:0 1px 2px rgba(30,40,60,.12),0 6px 14px rgba(30,40,60,.22);cursor:zoom-in;pointer-events:auto;transform:rotate(var(--r,0deg))}
 .prt img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(52,64,92,.10)}
-.prt.p1{--r:-9deg;left:13%;top:5%;z-index:1}
-.prt.p2{--r:7deg;left:38%;top:7.5%;z-index:2}
-.prt.p3{--r:-4deg;left:17%;top:27%;z-index:4}
-.prt.p4{--r:6deg;left:42%;top:29%;z-index:3}
+.prt.p1{--r:-8deg;left:25%;top:7%;z-index:1}
+.prt.p2{--r:7deg;left:49%;top:5%;z-index:2}
+.prt.p3{--r:-5deg;left:26%;top:29%;z-index:4}
+.prt.p4{--r:6deg;left:50%;top:28%;z-index:3}
 .prt.gone{visibility:hidden}
 .tape{position:absolute;width:34px;height:11px;z-index:4;pointer-events:none;
 background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(246,245,241,.66)),repeating-linear-gradient(0deg,rgba(150,155,162,.10) 0 1px,transparent 1px 3px);box-shadow:0 1px 2px rgba(30,40,60,.10),inset 0 0 0 .5px rgba(255,255,255,.6);
 clip-path:polygon(3% 0,97% 2%,100% 50%,96% 100%,4% 98%,0 48%)}
-.tape.t1{left:17%;top:2.6%;transform:rotate(-34deg)}
-.tape.t2{left:66%;top:27%;transform:rotate(30deg)}
+.tape.t1{left:24%;top:4.5%;transform:rotate(-34deg)}
+.tape.t2{left:80%;top:28%;transform:rotate(30deg)}
 .intro.flying .tape{opacity:0;transition:opacity .25s}
-.lp-note{position:absolute;left:4%;right:4%;top:59%;bottom:auto;text-align:center;font-family:var(--script);font-size:25px;line-height:1.0;color:#4a5266;transform:rotate(-4deg);z-index:2}
+.lp-note{position:absolute;left:4%;right:4%;top:60%;bottom:auto;text-align:center;font-family:var(--script);font-size:26px;line-height:1.0;color:#4a5266;transform:rotate(-4deg);z-index:2}
 .lp-note svg{display:inline-block;width:15px;height:15px;margin-left:3px;vertical-align:-1px;fill:none;stroke:#8d2b3a;stroke-width:1.8}
-.visa{position:absolute;right:auto;left:47%;bottom:19.5%;width:104px;background:rgba(255,255,255,.55);padding:5px 4px 4px;border:2px solid rgba(52,64,92,.72);border-radius:7px;color:rgba(52,64,92,.8);
+.visa{position:absolute;right:auto;left:47%;bottom:16%;width:100px;background:rgba(255,255,255,.55);padding:5px 4px 4px;border:2px solid rgba(52,64,92,.72);border-radius:7px;color:rgba(52,64,92,.8);
 transform:rotate(-11deg);text-align:center;font-family:var(--mono);line-height:1.25;opacity:.9;z-index:5}
 .visa:before{content:"";position:absolute;inset:2px;border:1px solid rgba(52,64,92,.45);border-radius:5px}
 .visa b{display:block;font-weight:400;font-size:12px;letter-spacing:.34em;text-indent:.34em}
@@ -217,7 +213,7 @@ transform:rotate(-11deg);text-align:center;font-family:var(--mono);line-height:1
 .front{position:absolute}
 .front .sheen{position:absolute;inset:-10%;pointer-events:none;border-radius:inherit;background:radial-gradient(55% 45% at var(--sx,30%) var(--sy,18%),rgba(255,255,255,.85),rgba(255,255,255,.35) 45%,rgba(255,255,255,0) 78%);filter:blur(22px);opacity:.14}
 @keyframes idlesway{0%,100%{transform:rotateX(1.5deg) rotateY(-5deg)}50%{transform:rotateX(-1.5deg) rotateY(5deg)}}
-.tilt.idle{animation:idlesway 7s ease-in-out infinite}
+/* idle sway is driven by rAF (see tilt code) so it never jumps when toggled */
 /* stamps slam */
 @keyframes slam{0%{opacity:0;transform:rotate(var(--r0,-14deg)) scale(2.1)}55%{opacity:1;transform:rotate(calc(var(--r0,-14deg) - 4deg)) scale(.92)}75%{transform:rotate(calc(var(--r0,-14deg) + 2deg)) scale(1.04)}100%{opacity:1;transform:rotate(var(--r0,-14deg)) scale(1)}}
 @keyframes ink{0%{filter:blur(1.6px) contrast(.8);opacity:0}60%{filter:blur(.4px)}100%{filter:none;opacity:1}}
@@ -251,13 +247,13 @@ box-shadow:0 2px 4px rgba(30,30,40,.16),0 14px 30px rgba(30,30,40,.30);opacity:0
 /* journey track */
 .journey{position:relative;padding:16px 0 0 22px;margin-left:-12px}
 .journey article.stop:last-child{margin-bottom:0}
-.jtrack{position:absolute;left:0;top:0;bottom:0;width:22px;pointer-events:none}
+.jtrack{position:absolute;left:0;top:0;bottom:0;width:22px;pointer-events:none;z-index:60}
 .jtrack .line{position:absolute;left:11px;top:58px;bottom:58px;border-left:3px dotted #b4b9bf}
 .jtrack .done{position:absolute;left:10px;top:58px;width:4px;height:var(--h,0px);background:linear-gradient(180deg,#8c9196,#34405c);border-radius:2px;transform-origin:50% 0;transform:scaleY(var(--p,0));will-change:transform}
 .jtrack .mk{position:absolute;left:4px;top:var(--m,50%);margin-top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #a7acb2;transition:background .4s,border-color .4s,box-shadow .4s,transform .4s}
 .jtrack .mk.lit{background:#34405c;border-color:#34405c;box-shadow:0 0 0 4px rgba(52,64,92,.14);transform:scale(1.08)}
 .jtrack .jt{position:absolute;left:12px;top:58px;width:0;height:0;transform:translate3d(0,var(--ty,0px),0);will-change:transform}
-.jtrack .jt svg{position:absolute;left:-18px;top:-22px;width:36px;height:45px;display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(30,40,60,.28))}
+.jtrack .jt svg{position:absolute;left:-13px;top:-31px;width:26px;height:66px;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(30,40,60,.22)) drop-shadow(0 5px 7px rgba(30,40,60,.20))}
 .jtrack .end{position:absolute;left:11px;font-size:7.5px;letter-spacing:.12em;color:#7a8087;writing-mode:vertical-rl;transform:translateX(-50%)}
 .jtrack .end.t{top:14px;transform:translateX(-50%) rotate(180deg)}.jtrack .end.b{bottom:14px}
 .jend{position:absolute;left:12px;transform:translateX(-50%);font-size:8px;letter-spacing:.16em;color:#8a9097;white-space:nowrap}
@@ -286,13 +282,12 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
     <span class="pp-stage">
       <span class="tilt" id="tilt"><span class="pp-shadow"></span>
       <span class="book">
-        <span class="leaf" aria-hidden="true"><span class="rp-top"><img class="map" src="img/map-white.png" alt=""><img class="bh" src="img/heart-silver.png" alt=""><span class="bl">BERLIN, GERMANY</span></span><span class="rp-bot"><span class="dl"><span class="k">NAME:</span><span class="v">BASSET</span></span><span class="dl"><span class="k">DESTINATION:</span><span class="v">BERLIN</span></span><span class="dl"><span class="k">TRIP:</span><span class="v">Omah Lay &amp; Tropical Islands</span></span><span class="rp-msg">Merry Christmas, Clara x</span></span><img class="rp-train" src="img/train-dark.png" alt=""><span class="stamp"><img src="img/stamp-ring.png" alt=""><b>ARRIVAL</b><strong>BERLIN</strong><i>24.04.2027</i></span></span>
+        <span class="leaf" aria-hidden="true"><span class="rp-top"><img class="map" src="img/map-white.png" alt=""><img class="bh" src="img/heart-silver.png" alt=""><span class="bl">BERLIN, GERMANY</span></span><span class="rp-bot"><span class="dl"><span class="k">NAME:</span><span class="v">BASSET</span></span><span class="dl"><span class="k">DESTINATION:</span><span class="v">BERLIN</span></span><span class="dl"><span class="k">TRIP:</span><span class="v">Omah Lay &amp; Tropical Islands</span></span><span class="rp-msg">Merry Christmas, Clara x</span></span><span class="stamp"><img src="img/stamp-ring.png" alt=""><b>ARRIVAL</b><strong>BERLIN</strong><i>24.04.2027</i></span></span>
         <span class="cover" aria-hidden="true">
           <span class="face front">
             <span><span class="f-top foil">PASSPORT</span><span class="f-sub foil">BERLIN&ensp;·&ensp;2027</span></span>
-            <img class="f-crest" src="img/crest-pearl.png" alt="">
+            <img class="f-crest" src="img/crest-silver2.png" alt="">
             <span class="f-name foil">BASSET'S TRAVEL</span>
-            <img class="chip-img" src="img/chip-silver.png" alt="">
             <span class="sheen"></span>
           </span>
           <span class="face back"><span class="lp-top"><img class="map" src="img/map-white.png" alt=""></span><span class="lp">
@@ -342,7 +337,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
   <div class="sky"><img class="train" src="img/train.png" alt="" aria-hidden="true"></div>
   <div class="runway"></div>
   <div class="hero-inner">
-    <div class="kicker">ZUG BRE → BER · NEXT STOP: BERLIN</div>
+    <div class="kicker">ZUG BRE → BER</div>
     <h1><span class="silver-text">Willkommen in Berlin,</span><br>Basset! 🚄</h1>
     <p class="sub">Dein Boarding Pass ist bestätigt.</p>
     <span class="landed"><span class="pt">ARRIVAL · 24.04.2027</span></span>
@@ -374,22 +369,38 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
     <div class="line"></div><div class="done"></div>
     <span class="mk" id="mk1"></span>
     <span class="mk" id="mk2"></span>
-    <span class="jt"><svg viewBox="0 0 40 50" aria-hidden="true"><defs>
-<linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d7fa8"/><stop offset=".45" stop-color="#46557c"/><stop offset="1" stop-color="#2c3654"/></linearGradient>
-<linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4fb"/><stop offset=".55" stop-color="#b9cfe3"/><stop offset="1" stop-color="#8fabc6"/></linearGradient>
-<linearGradient id="tp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf8fb"/><stop offset=".35" stop-color="#f3e6f1"/><stop offset=".7" stop-color="#e3eef8"/><stop offset="1" stop-color="#e6f4ee"/></linearGradient>
-<radialGradient id="th" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".6" stop-color="#ffe7a3"/><stop offset="1" stop-color="#f2c766"/></radialGradient>
-<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <span class="jt"><svg viewBox="0 0 30 76" aria-hidden="true"><defs>
+<linearGradient id="tt-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9bec5"/><stop offset=".18" stop-color="#f4f5f6"/><stop offset=".42" stop-color="#ffffff"/><stop offset=".7" stop-color="#e6e8eb"/><stop offset="1" stop-color="#aeb4bc"/></linearGradient>
+<linearGradient id="tt-nose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#c9ced5" stop-opacity=".9"/></linearGradient>
+<linearGradient id="tt-roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9ebee"/><stop offset=".5" stop-color="#fbfbfc"/><stop offset="1" stop-color="#dfe2e6"/></linearGradient>
+<linearGradient id="tt-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6c90"/><stop offset="1" stop-color="#2b3550"/></linearGradient>
+<linearGradient id="tt-navy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c3654"/><stop offset=".5" stop-color="#46557c"/><stop offset="1" stop-color="#2c3654"/></linearGradient>
+<linearGradient id="tt-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<clipPath id="tt-clip"><path d="M15 1.5 C21.5 1.5 25.5 6 25.8 14 L26 62 C26 70 21.5 74.5 15 74.5 C8.5 74.5 4 70 4 62 L4.2 14 C4.5 6 8.5 1.5 15 1.5 Z"/></clipPath>
 </defs>
-<ellipse cx="20" cy="47" rx="14" ry="2.4" fill="#1d2438" opacity=".18"/>
-<rect x="4" y="2" width="32" height="43" rx="12" fill="url(#tb)"/>
-<rect x="6" y="3.2" width="28" height="16" rx="9" fill="url(#tg)"/>
-<rect x="8.5" y="9" width="23" height="15" rx="5" fill="url(#tw)" stroke="#dfe7f0" stroke-width=".8"/>
-<path d="M11 10.5 L17 10.5 L12.5 22.5 L9.5 22.5 Z" fill="#ffffff" opacity=".55"/>
-<rect x="7" y="27" width="26" height="4.2" rx="2.1" fill="url(#tp)"/>
-<circle cx="11.5" cy="36.5" r="3.3" fill="#2a3350"/><circle cx="11.5" cy="36.5" r="2.5" fill="url(#th)"/>
-<circle cx="28.5" cy="36.5" r="3.3" fill="#2a3350"/><circle cx="28.5" cy="36.5" r="2.5" fill="url(#th)"/>
-<rect x="12" y="41.5" width="16" height="2.6" rx="1.3" fill="#c9d2e0" opacity=".8"/>
+<g clip-path="url(#tt-clip)">
+<path d="M15 1.5 C21.5 1.5 25.5 6 25.8 14 L26 62 C26 70 21.5 74.5 15 74.5 C8.5 74.5 4 70 4 62 L4.2 14 C4.5 6 8.5 1.5 15 1.5 Z" fill="url(#tt-body)"/>
+<rect x="4" y="1" width="3" height="74" fill="#ffffff" opacity=".55"/>
+<rect x="23.2" y="1" width="3" height="74" fill="#8f959e" opacity=".35"/>
+<rect x="7.2" y="12" width="15.6" height="52" rx="5" fill="url(#tt-roof)"/>
+<rect x="7.2" y="12" width="15.6" height="52" rx="5" fill="none" stroke="#c5cad1" stroke-width=".5"/>
+<rect x="9.4" y="15" width="11.2" height="9" rx="2.2" fill="#eef0f2" stroke="#d3d7dc" stroke-width=".4"/>
+<line x1="15" y1="15.6" x2="15" y2="23.4" stroke="#d3d7dc" stroke-width=".4"/>
+<rect x="9.4" y="27" width="11.2" height="22" rx="2.2" fill="#eef0f2" stroke="#d3d7dc" stroke-width=".4"/>
+<line x1="9.4" y1="34.3" x2="20.6" y2="34.3" stroke="#d3d7dc" stroke-width=".4"/>
+<line x1="9.4" y1="41.6" x2="20.6" y2="41.6" stroke="#d3d7dc" stroke-width=".4"/>
+<rect x="9.4" y="52" width="11.2" height="9" rx="2.2" fill="#eef0f2" stroke="#d3d7dc" stroke-width=".4"/>
+<line x1="15" y1="52.6" x2="15" y2="60.4" stroke="#d3d7dc" stroke-width=".4"/>
+<rect x="6" y="13" width="1.6" height="50" rx=".8" fill="url(#tt-navy)" opacity=".9"/>
+<rect x="22.4" y="13" width="1.6" height="50" rx=".8" fill="url(#tt-navy)" opacity=".9"/>
+<path d="M6.2 65.5 C6.6 70 10 72.6 15 72.8 C20 72.6 23.4 70 23.8 65.5 L22.2 63.2 C21 66.6 18.4 68.2 15 68.3 C11.6 68.2 9 66.6 7.8 63.2 Z" fill="url(#tt-glass)"/>
+<path d="M8.6 64.6 C9.6 66.4 11.2 67.3 13 67.6 L12.4 66.2 C11 65.8 9.8 65.1 9.2 64 Z" fill="#ffffff" opacity=".55"/>
+<path d="M15 74.5 C21.5 74.5 26 70 26 62 L26 70 C26 73.5 21.5 75.5 15 75.5 C8.5 75.5 4 73.5 4 70 L4 62 C4 70 8.5 74.5 15 74.5 Z" fill="url(#tt-nose)"/>
+<rect x="6" y="2.2" width="3" height="22" rx="1.5" fill="url(#tt-shine)"/>
+<ellipse cx="11.2" cy="4.6" rx="3.2" ry="1.2" fill="#ffffff" opacity=".7" transform="rotate(-20 11.2 4.6)"/>
+<rect x="4" y="1" width="22" height="3.2" rx="1.6" fill="#c3c8cf" opacity=".55"/>
+</g>
+<path d="M15 1.5 C21.5 1.5 25.5 6 25.8 14 L26 62 C26 70 21.5 74.5 15 74.5 C8.5 74.5 4 70 4 62 L4.2 14 C4.5 6 8.5 1.5 15 1.5 Z" fill="none" stroke="#9aa0a8" stroke-width=".6" opacity=".8"/>
 </svg></span>
     <span class="end b">BERLIN</span>
   </div>
@@ -417,12 +428,11 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
   <div class="count reveal" id="cd" aria-live="polite">
     <div><b id="d">–</b><span>TAGE</span></div><div><b id="h">–</b><span>STD</span></div><div><b id="m">–</b><span>MIN</span></div><div><b id="s">–</b><span>SEK</span></div>
   </div>
-  <p class="cd-cap" id="cdcap">Sa 24.04.2027 · 20:00 Uhr (Berliner Zeit)</p>
+  <p class="cd-cap" id="cdcap">Sa 24.04.2027 · 20:00 Uhr</p>
 
   <section class="msg reveal">
-    <img src="img/crest.png" alt="">
+    <img src="img/crest-silver2.png" alt="">
     <div class="script">Merry Christmas,<br>Clara x</div>
-    <svg class="heart" viewBox="0 0 32 29" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset=".35" stop-color="#9aa1a8"/><stop offset=".55" stop-color="#d9dde1"/><stop offset="1" stop-color="#6f767d"/></linearGradient></defs><path fill="url(#hs)" d="M16 28.5C7.5 22.3 1 16.6 1 9.6 1 4.8 4.8 1 9.4 1c2.8 0 5.2 1.4 6.6 3.6C17.4 2.4 19.8 1 22.6 1 27.2 1 31 4.8 31 9.6c0 7-6.5 12.7-15 18.9z"/></svg>
   </section>
 
   <!-- Bildnachweis: Wappen: Berlin, gemeinfrei (Wikimedia Commons) · Omah Lay: „Omah Lay performing in 2023“, Warner Records, Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) -->
@@ -521,20 +531,51 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
   const tilt = document.getElementById("tilt"), sheen = document.querySelector(".front .sheen");
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 
-  // 1. tilt
+  // 1. tilt (one rAF loop drives idle sway + drag tilt, so nothing jumps when states change)
   let tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, moved = false, idleTimer = null;
+  let mode = "sway", dragX = 0, dragY = 0, fromX = 0, fromY = 0, modeT = 0, curX = 0, curY = 0, rafId = 0, lastNow = 0, swayPhase = 0;
+  const easeOut = (u) => 1 - Math.pow(1 - u, 3);
+  function swayAt(t){ const ph = (t / 7000) * Math.PI * 2; return [1.5 * Math.cos(ph), -5 * Math.cos(ph)]; }
+  function setMode(m, now){ fromX = curX; fromY = curY; mode = m; modeT = now; }
+  function tick(now){
+    rafId = 0;
+    if (!tilt || reduce) return;
+    const dt = lastNow ? Math.min(64, now - lastNow) : 16; lastNow = now;
+    let x, y;
+    if (mode === "sway") {
+      swayPhase += dt;
+      const [bx, by] = swayAt(swayPhase);
+      const amp = easeOut(Math.min(1, (now - modeT) / 600));
+      x = fromX + (bx - fromX) * amp; y = fromY + (by - fromY) * amp;
+    } else if (mode === "drag") {
+      x = dragX; y = dragY;
+    } else { // settle back to flat
+      const u = easeOut(Math.min(1, (now - modeT) / 450));
+      x = fromX * (1 - u); y = fromY * (1 - u);
+    }
+    curX = x; curY = y;
+    tilt.style.transform = "rotateX(" + x.toFixed(3) + "deg) rotateY(" + y.toFixed(3) + "deg)";
+    if (sheen) { sheen.style.setProperty("--sx", (24 + y * 4.5).toFixed(1) + "%"); sheen.style.setProperty("--sy", (10 - x * 4.5).toFixed(1) + "%"); }
+    rafId = requestAnimationFrame(tick);
+  }
+  function startLoop(){ if (!rafId && tilt && !reduce) { lastNow = 0; rafId = requestAnimationFrame(tick); } }
   function apply(x, y, live){
     if (!tilt || reduce) return;
-    tilt.classList.toggle("live", !!live);
-    tilt.style.setProperty("--rx", x.toFixed(2) + "deg");
-    tilt.style.setProperty("--ry", y.toFixed(2) + "deg");
-    if (sheen) { sheen.style.setProperty("--sx", (24 + y * 4.5).toFixed(1) + "%"); sheen.style.setProperty("--sy", (10 - x * 4.5).toFixed(1) + "%"); }
+    dragX = x; dragY = y; mode = "drag";
   }
-  function idle(on){ if (tilt && !reduce) tilt.classList.toggle("idle", on); }
+  function idle(on){
+    if (!tilt || reduce) return;
+    const now = performance.now();
+    if (on) { if (mode !== "sway") setMode("sway", now); }
+    else if (mode === "sway") setMode("settle", now);
+    startLoop();
+  }
   function wakeIdleLater(){ clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (!dragging) { apply(0,0); idle(true); } }, 2500); }
   if (tilt && !reduce) {
-    idle(true);
-    pp.addEventListener("pointerdown", e => { dragging = true; moved = false; sx = e.clientX; sy = e.clientY; idle(false); });
+    tilt.style.transition = "none";
+    modeT = performance.now();
+    startLoop();
+    pp.addEventListener("pointerdown", e => { dragging = true; moved = false; sx = e.clientX; sy = e.clientY; });
     pp.addEventListener("pointermove", e => {
       if (!dragging) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
@@ -542,7 +583,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
       if (!moved) return;
       apply(clamp(-dy / 9, -9, 9), clamp(dx / 9, -9, 9), true);
     });
-    const endDrag = () => { if (!dragging) return; dragging = false; apply(0, 0); wakeIdleLater(); };
+    const endDrag = () => { if (!dragging) return; dragging = false; if (!moved) return; apply(0, 0); mode = "settle"; fromX = curX; fromY = curY; modeT = performance.now(); wakeIdleLater(); };
     pp.addEventListener("pointerup", endDrag); pp.addEventListener("pointercancel", endDrag); pp.addEventListener("pointerleave", endDrag);
     // suppress the click that follows a drag so a drag doesn't open the passport
     pp.addEventListener("click", e => { if (moved) { moved = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
@@ -703,15 +744,43 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     if (!waiting) return;
     if (window.__lbIsOpen && window.__lbIsOpen()) return;
     waiting = false;
-    landedCards.forEach(c => {
-      c.card.animate([
-        { transform: c.T(c.ex, c.ey, 0, 0, c.er, 1), opacity: 1 },
-        { transform: c.T(c.ex * 1.12, c.ey * 1.12, 0, 0, c.er, 1.1), opacity: 0 }
-      ], { duration: 650, easing: "ease-in", fill: "forwards" });
-    });
     const cs = landedCards; landedCards = [];
-    cont();
-    setTimeout(() => cs.forEach(c => c.card.remove()), 1100);
+    if (reduce) {
+      // reduced motion: simple quick crossfade
+      cs.forEach(c => { c.card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" }); });
+      cont();
+      setTimeout(() => cs.forEach(c => c.card.remove()), 400);
+      return;
+    }
+    // 3D fly-through: the photos rush toward and past the camera, the main page is revealed behind them
+    intro.classList.add("flythrough");
+    document.documentElement.classList.remove("sandy");
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const cx = vw / 2, cy = vh / 2;
+    const P = 700, ZM = 640; // perspective and travel toward the camera (scale = P/(P-z) ~ 11.7)
+    let maxEnd = 0;
+    cs.forEach((c, i) => {
+      const card = c.card;
+      const r = card.getBoundingClientRect();
+      const px = r.left + r.width / 2, py = r.top + r.height / 2;
+      let dx = px - cx, dy = py - cy;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) { dx = i % 2 ? 1 : -1; dy = i < 2 ? -1 : 1; }
+      const tx = c.ex + dx * 2.2, ty = c.ey + dy * 2.2;
+      const dir = i % 2 ? 1 : -1;
+      const z1 = ZM * 0.42, z2 = ZM * 0.78;
+      const F = (x, y, z, rx, ry, rz) => "perspective(" + P + "px) translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) rotateX(" + rx.toFixed(1) + "deg) rotateY(" + ry.toFixed(1) + "deg) rotate(" + rz.toFixed(1) + "deg)";
+      const frames = [
+        { offset: 0, transform: F(c.ex, c.ey, 0, 0, 0, c.er), opacity: 1, easing: "cubic-bezier(.5,.02,.85,.5)" },
+        { offset: 0.45, transform: F(c.ex + (tx - c.ex) * 0.22, c.ey + (ty - c.ey) * 0.22, z1, -3 * dir, 4 * dir, c.er + 3 * dir), opacity: 1, easing: "cubic-bezier(.45,0,.9,.55)" },
+        { offset: 0.78, transform: F(c.ex + (tx - c.ex) * 0.62, c.ey + (ty - c.ey) * 0.62, z2, -6 * dir, 8 * dir, c.er + 7 * dir), opacity: 1 },
+        { offset: 1, transform: F(tx, ty, ZM, -8 * dir, 10 * dir, c.er + 10 * dir), opacity: 1 }
+      ];
+      const delay = i * 55, dur = 950;
+      maxEnd = Math.max(maxEnd, delay + dur);
+      card.style.willChange = "transform,opacity";
+      card.animate(frames, { duration: dur, delay: delay, fill: "both" });
+    });
+    setTimeout(() => { cs.forEach(c => c.card.remove()); cont(); }, maxEnd);
   }
   intro.addEventListener("click", () => goOn());
   intro.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && waiting) { e.preventDefault(); goOn(); } });
