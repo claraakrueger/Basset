@@ -26,7 +26,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--mono);-webkit-font-
 .silver-text{background:linear-gradient(115deg,#4b5158 0%,#878d94 30%,#585e65 55%,#969ca3 78%,#474d54 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:-200% 0}}
 /* hero */
-.hero{position:relative;min-height:76svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 18px 40px;
+.hero{position:relative;min-height:calc(76svh - 86px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 18px 40px;
 background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#eef0f2 55%,#e3e6e9 100%);overflow:hidden}
 .clouds{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .cl{position:absolute;height:auto;filter:drop-shadow(0 5px 12px rgba(90,100,120,.10));will-change:transform;animation:drift linear infinite}
@@ -183,16 +183,16 @@ box-shadow:0 10px 28px rgba(30,40,60,.18);opacity:0;transform:translateY(16px);p
 .prt{position:absolute;width:84px;background:linear-gradient(180deg,#ffffff,#faf8f3);padding:3.5px 3.5px 12px;border-radius:1px;
 box-shadow:0 1px 2px rgba(30,40,60,.12),0 6px 14px rgba(30,40,60,.22);cursor:zoom-in;pointer-events:auto;transform:rotate(var(--r,0deg))}
 .prt img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(52,64,92,.10)}
-.prt.p1{--r:-8deg;left:23.5%;top:8%;z-index:1}
-.prt.p2{--r:7deg;left:49%;top:6%;z-index:2}
-.prt.p3{--r:-5deg;left:24.5%;top:31%;z-index:4}
-.prt.p4{--r:6deg;left:50%;top:30%;z-index:3}
+.prt.p1{--r:-8deg;left:21%;top:6.5%;z-index:1}
+.prt.p2{--r:7deg;left:51.5%;top:4.5%;z-index:2}
+.prt.p3{--r:-5deg;left:22%;top:33.5%;z-index:4}
+.prt.p4{--r:6deg;left:52.5%;top:32.5%;z-index:3}
 .prt.gone{visibility:hidden}
 .tape{position:absolute;width:34px;height:11px;z-index:4;pointer-events:none;
 background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(246,245,241,.66)),repeating-linear-gradient(0deg,rgba(150,155,162,.10) 0 1px,transparent 1px 3px);box-shadow:0 1px 2px rgba(30,40,60,.10),inset 0 0 0 .5px rgba(255,255,255,.6);
 clip-path:polygon(3% 0,97% 2%,100% 50%,96% 100%,4% 98%,0 48%)}
-.tape.t1{left:22.5%;top:5.5%;transform:rotate(-34deg)}
-.tape.t2{left:81%;top:30%;transform:rotate(30deg)}
+.tape.t1{left:20%;top:4%;transform:rotate(-34deg)}
+.tape.t2{left:83.5%;top:32.5%;transform:rotate(30deg)}
 .intro.flying .tape{opacity:0;transition:opacity .25s}
 .lp-note{position:absolute;left:4%;right:4%;top:66.5%;bottom:auto;text-align:center;font-family:var(--script);font-size:27px;line-height:1.0;color:#4a5266;transform:rotate(-4deg);z-index:2}
 .lp-note svg{display:inline-block;width:15px;height:15px;margin-left:3px;vertical-align:-1px;fill:none;stroke:#8d2b3a;stroke-width:1.8}
@@ -211,7 +211,7 @@ transform:rotate(-11deg);text-align:center;font-family:var(--mono);line-height:1
 .tilt.live{transition:transform .12s linear}
 .pp{touch-action:none}
 .front{position:absolute}
-.front .sheen{position:absolute;inset:-10%;pointer-events:none;border-radius:inherit;background:radial-gradient(55% 45% at var(--sx,30%) var(--sy,18%),rgba(255,255,255,.85),rgba(255,255,255,.35) 45%,rgba(255,255,255,0) 78%);filter:blur(22px);opacity:.14}
+.front .sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(60% 45% at var(--sx,24%) var(--sy,10%),rgba(255,255,255,.55),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 75%);mix-blend-mode:soft-light;opacity:.9}
 @keyframes idlesway{0%,100%{transform:rotateX(1.5deg) rotateY(-5deg)}50%{transform:rotateX(-1.5deg) rotateY(5deg)}}
 /* idle sway is driven by rAF (see tilt code) so it never jumps when toggled */
 /* stamps slam */
@@ -286,7 +286,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
         <span class="cover" aria-hidden="true">
           <span class="face front">
             <span><span class="f-top foil">PASSPORT</span><span class="f-sub foil">BERLIN&ensp;·&ensp;2027</span></span>
-            <img class="f-crest" src="img/crest-silver3.png" alt="">
+            <img class="f-crest" src="img/crest-silver.png" alt="">
             <span class="f-name foil">BASSET'S TRAVEL</span>
             <span class="sheen"></span>
           </span>
@@ -362,7 +362,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
     </div>
   </section>
 
-  <h2 class="reveal">Deine Reise</h2>
+  <h2 class="reveal">Unsere Reise</h2>
   <div class="journey" id="journey">
   <div class="jtrack" id="jtrack" aria-hidden="true">
     <span class="end t">BREMEN</span>
@@ -596,7 +596,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     o.observe(landed);
   } else if (landed) landed.classList.add("slam");
 
-  // 4. train on scroll along the side of "Deine Reise" (transform-only, lerp-smoothed)
+  // 4. train on scroll along the side of "Unsere Reise" (transform-only, lerp-smoothed)
   const jt = document.getElementById("jtrack"), mk1 = document.getElementById("mk1"), mk2 = document.getElementById("mk2");
   const stops = document.querySelectorAll(".journey article.stop");
   if (jt && stops.length >= 2) {
@@ -700,7 +700,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
       const card = document.createElement("div");
       card.className = "polfly";
       const img = document.createElement("img");
-      img.src = "img/strip-" + (i + 1) + "-lg.jpg"; img.alt = "";
+      img.src = "img/strip-" + (i + 1) + "-lg.jpg"; img.alt = ""; if (img.decode) img.decode().catch(() => {});
       card.appendChild(img);
       const sx = r.left + r.width / 2, sy = r.top + r.height / 2;
       card.style.width = W + "px";
@@ -757,28 +757,25 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     document.documentElement.classList.remove("sandy");
     const vw = window.innerWidth, vh = window.innerHeight;
     const cx = vw / 2, cy = vh / 2;
-    const P = 700, ZM = 640; // perspective and travel toward the camera (scale = P/(P-z) ~ 11.7)
+    const P = 700, ZM = 505; // perspective and travel toward the camera (max scale = P/(P-ZM) ~ 3.6, keeps GPU textures small)
+    const mids = [0.12, 0.25, 0.38, 0.5, 0.62, 0.74, 0.86];
+    const easeIn = t => Math.pow(t, 2.3); // ease-in acceleration
     let maxEnd = 0;
+    // all layout reads happen before any animation starts
+    const geo = cs.map(c => { const r = c.card.getBoundingClientRect(); return { px: r.left + r.width / 2, py: r.top + r.height / 2 }; });
+    cs.forEach(c => { c.card.style.willChange = "transform"; c.card.style.boxShadow = "0 2px 4px rgba(30,30,40,.16),0 14px 30px rgba(30,30,40,.30)"; });
     cs.forEach((c, i) => {
       const card = c.card;
-      const r = card.getBoundingClientRect();
-      const px = r.left + r.width / 2, py = r.top + r.height / 2;
-      let dx = px - cx, dy = py - cy;
+      let dx = geo[i].px - cx, dy = geo[i].py - cy;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) { dx = i % 2 ? 1 : -1; dy = i < 2 ? -1 : 1; }
-      const tx = c.ex + dx * 2.2, ty = c.ey + dy * 2.2;
+      const tx = c.ex + dx * 4.2, ty = c.ey + dy * 4.2; // fly outward so each photo leaves the frame past the viewer
       const dir = i % 2 ? 1 : -1;
-      const z1 = ZM * 0.42, z2 = ZM * 0.78;
-      const F = (x, y, z, rx, ry, rz) => "perspective(" + P + "px) translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) rotateX(" + rx.toFixed(1) + "deg) rotateY(" + ry.toFixed(1) + "deg) rotate(" + rz.toFixed(1) + "deg)";
-      const frames = [
-        { offset: 0, transform: F(c.ex, c.ey, 0, 0, 0, c.er), opacity: 1, easing: "cubic-bezier(.5,.02,.85,.5)" },
-        { offset: 0.45, transform: F(c.ex + (tx - c.ex) * 0.22, c.ey + (ty - c.ey) * 0.22, z1, -3 * dir, 4 * dir, c.er + 3 * dir), opacity: 1, easing: "cubic-bezier(.45,0,.9,.55)" },
-        { offset: 0.78, transform: F(c.ex + (tx - c.ex) * 0.62, c.ey + (ty - c.ey) * 0.62, z2, -6 * dir, 8 * dir, c.er + 7 * dir), opacity: 1 },
-        { offset: 1, transform: F(tx, ty, ZM, -8 * dir, 10 * dir, c.er + 10 * dir), opacity: 1 }
-      ];
+      const F = (x, y, z, rx, ry, rz) => "perspective(" + P + "px) translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) rotate(" + rz.toFixed(2) + "deg)";
+      const at = t => { const e = easeIn(t); return { offset: t, transform: F(c.ex + (tx - c.ex) * e, c.ey + (ty - c.ey) * e, ZM * e, -8 * dir * e, 10 * dir * e, c.er + 10 * dir * e), opacity: 1 }; };
+      const frames = [{ offset: 0, transform: F(c.ex, c.ey, 0, 0, 0, c.er), opacity: 1 }].concat(mids.map(at), [at(1)]);
       const delay = i * 55, dur = 950;
       maxEnd = Math.max(maxEnd, delay + dur);
-      card.style.willChange = "transform,opacity";
-      card.animate(frames, { duration: dur, delay: delay, fill: "both" });
+      card.animate(frames, { duration: dur, delay: delay, easing: "linear", fill: "both" });
     });
     setTimeout(() => { cs.forEach(c => c.card.remove()); cont(); }, maxEnd);
   }
