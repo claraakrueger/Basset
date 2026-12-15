@@ -138,7 +138,7 @@ box-shadow:0 18px 40px rgba(20,28,44,.22),inset 0 0 0 1px rgba(120,128,136,.14);
 .cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.2,1);z-index:2}
 .intro.opening .cover{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;border-radius:6px 14px 14px 6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.front{background:radial-gradient(120% 80% at 22% 8%,#ffffff 0%,#fafbfb 40%,#f1f3f4 100%);
+.front{background:radial-gradient(120% 80% at 22% 8%,#f8f9fa 0%,#f2f3f5 40%,#e9ebee 100%);
  box-shadow:0 24px 44px rgba(84,62,36,.26),0 3px 8px rgba(84,62,36,.14),inset 0 0 0 1px rgba(120,128,136,.22),inset 5px 0 0 rgba(150,157,164,.10),inset 8px 0 0 rgba(255,255,255,.6);
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:44px 18px 44px}
 .front:before{content:none}
@@ -219,7 +219,7 @@ transform:rotate(-11deg);text-align:center;font-family:var(--mono);line-height:1
 .front .sheen,.front .sheen i{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .front .sheen{opacity:1;transition:opacity .28s ease}
 .intro.opening .front .sheen{opacity:0;transition:opacity .28s ease}
-.front .sheen i{position:absolute;left:-35%;top:-30%;width:170%;height:160%;display:block;will-change:transform,opacity;opacity:.7;
+.front .sheen i{position:absolute;left:-35%;top:-30%;width:170%;height:160%;display:block;will-change:transform,opacity;opacity:.38;
 background:radial-gradient(ellipse 62% 48% at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.62) 32%,rgba(255,255,255,.26) 58%,rgba(255,255,255,0) 80%),linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.42) 47%,rgba(255,255,255,.5) 52%,rgba(255,255,255,0) 70%);mix-blend-mode:soft-light;transform:translate3d(0,0,0)}
 @keyframes idlesway{0%,100%{transform:rotateX(1.5deg) rotateY(-5deg)}50%{transform:rotateX(-1.5deg) rotateY(5deg)}}
 /* idle sway is driven by rAF (see tilt code) so it never jumps when toggled */
@@ -295,7 +295,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
         <span class="cover" aria-hidden="true">
           <span class="face front">
             <span><span class="f-top foil">PASSPORT</span><span class="f-sub foil">BERLIN&ensp;·&ensp;2027</span></span>
-            <img class="f-crest" src="img/crest-silver-glow.png" alt="">
+            <img class="f-crest" src="img/crest-silver-mid.png" alt="">
             <span class="f-name foil">BASSET'S TRAVEL</span>
             <span class="sheen"><i></i></span>
           </span>
@@ -578,7 +578,7 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     }
     curX = x; curY = y;
     tilt.style.transform = "rotateX(" + x.toFixed(3) + "deg) rotateY(" + y.toFixed(3) + "deg)";
-    if (glare) { glare.style.transform = "translate3d(" + (y * 3.2).toFixed(2) + "%," + (-x * 4.5).toFixed(2) + "%,0)"; glare.style.opacity = (0.66 + 0.14 * Math.cos((swayPhase / 7000) * Math.PI * 2) - 0.012 * y).toFixed(3); }
+    if (glare) { glare.style.transform = "translate3d(" + (y * 3.2).toFixed(2) + "%," + (-x * 4.5).toFixed(2) + "%,0)"; glare.style.opacity = (0.363 + 0.077 * Math.cos((swayPhase / 7000) * Math.PI * 2) - 0.0066 * y).toFixed(3); }
     rafId = requestAnimationFrame(tick);
   }
   function startLoop(){ if (!rafId && tilt && !reduce) { lastNow = 0; rafId = requestAnimationFrame(tick); } }
