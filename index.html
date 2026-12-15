@@ -100,6 +100,7 @@ body.locked{overflow:hidden;height:100svh}
 background:#ece3d3 url(img/sand.jpg) center/cover no-repeat;transition:opacity .9s ease,visibility 0s linear .9s}
 .intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .no-js .intro{display:none}
+html.sandy body>*:not(.intro):not(.lb):not(script){visibility:hidden}
 html.sandy,html.sandy body{background:#e3dacd url(img/sand.jpg) center/cover no-repeat fixed}
 .pp{position:relative;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;outline:none;border:0}
 .pp:focus-visible .front{box-shadow:0 22px 46px rgba(15,22,38,.42),0 0 0 3px rgba(52,64,92,.45)}
@@ -150,6 +151,8 @@ box-shadow:0 18px 40px rgba(20,28,44,.22),inset 0 0 0 1px rgba(120,128,136,.14);
 .hint{margin-top:52px;font-size:13px;letter-spacing:.26em;color:#3f3427;text-transform:uppercase;padding:7px 14px 6px 18px;border-radius:999px;background:rgba(255,251,244,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(92,68,40,.10);text-shadow:0 1px 0 rgba(255,255,255,.6);animation:hintpulse 2s ease-in-out infinite;transition:opacity .3s}
 @keyframes hintpulse{0%,100%{opacity:.55}50%{opacity:1}}
 .intro.opening .hint{opacity:0!important;animation:none}
+.motion-btn{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#5a4a36;padding:6px 12px 5px 14px;border-radius:999px;border:1px solid rgba(92,68,40,.28);background:rgba(255,251,244,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .3s}
+.intro.opening .motion-btn{opacity:0;pointer-events:none}
 /* music control */
 .music{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);
 background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(52,64,92,.14);border-radius:999px;padding:6px 14px 6px 6px;
@@ -290,6 +293,7 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
     </span>
     </span>
     <span class="hint">Tippen zum Öffnen</span>
+    <button type="button" class="motion-btn" id="motionBtn" hidden>Bewegung einschalten</button>
   </button>
 </div>
 <header class="hero">
@@ -508,7 +512,19 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
         }
       } catch (err) {}
     }
-    pp.addEventListener("pointerdown", enableOrient, { once: true });
+    const mb = document.getElementById("motionBtn");
+    const needsPerm = typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
+    if (mb && needsPerm) {
+      mb.hidden = false;
+      mb.addEventListener("click", e => {
+        e.stopPropagation();
+        DeviceOrientationEvent.requestPermission().then(st => {
+          if (st === "granted") { window.addEventListener("deviceorientation", onOrient); mb.textContent = "Handy bewegen ✓"; setTimeout(() => { mb.style.opacity = "0"; }, 1600); }
+          else { mb.textContent = "Bewegung nicht erlaubt"; }
+        }).catch(() => { mb.textContent = "Bewegung nicht verfügbar"; });
+      });
+    }
+    pp.addEventListener("click", enableOrient, { once: true });
     if (!(typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") && "DeviceOrientationEvent" in window) window.addEventListener("deviceorientation", onOrient);
   }
 
