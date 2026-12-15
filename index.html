@@ -293,9 +293,9 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     try { const p = song.play(); if (p && p.catch) p.catch(()=>{}); } catch(e) {}
     intro.classList.add("opening");
     if (reduce) { document.body.classList.add("go"); finish(); return; }
-    setTimeout(() => { intro.classList.add("gone"); document.body.classList.add("go"); }, 1150);
-    setTimeout(() => { document.body.classList.remove("locked"); music.classList.add("show"); }, 1750);
-    setTimeout(() => { intro.style.display = "none"; }, 2000);
+    setTimeout(() => { intro.classList.add("gone"); document.body.classList.add("go"); }, 2900);
+    setTimeout(() => { document.body.classList.remove("locked"); music.classList.add("show"); }, 3500);
+    setTimeout(() => { intro.style.display = "none"; }, 3750);
   }
   pp.addEventListener("click", open);
   intro.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
