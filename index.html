@@ -224,7 +224,7 @@ transform:rotate(-11deg);text-align:center;font-family:var(--mono);line-height:1
 /* foil crest + lettering + stitch must not leak through to the opened inner page (WebKit promotes background-clip:text to its own layer, escaping backface-visibility): cull them, and fade them away in the second half of the flip once the front faces away */
 .front .foil,.front .crest-wrap,.front .crest-wrap .f-crest,.front .crest-wrap .cfoil,.front .stitch{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .intro.opening .front .foil,.intro.opening .front .crest-wrap,.intro.opening .front .stitch{opacity:0;transition:opacity .35s ease .5s}
-.front .sheen i{position:absolute;left:-35%;top:-30%;width:170%;height:160%;display:block;will-change:transform,opacity;opacity:.47;
+.front .sheen i{position:absolute;left:-35%;top:-30%;width:170%;height:160%;display:block;will-change:transform,opacity;opacity:.3;
 background:radial-gradient(ellipse 62% 48% at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.62) 32%,rgba(255,255,255,.26) 58%,rgba(255,255,255,0) 80%),linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.42) 47%,rgba(255,255,255,.5) 52%,rgba(255,255,255,0) 70%);mix-blend-mode:soft-light;transform:translate3d(0,0,0)}
 @keyframes idlesway{0%,100%{transform:rotateX(1.5deg) rotateY(-5deg)}50%{transform:rotateX(-1.5deg) rotateY(5deg)}}
 /* idle sway is driven by rAF (see tilt code) so it never jumps when toggled */
