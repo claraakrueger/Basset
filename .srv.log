@@ -1,0 +1,21 @@
+::1 - - [16/Dec/2026 20:26:14] "GET /index.html HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /index.html HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/sand.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/heart-silver.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/map-white.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/stamp-ring.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/crest-silver-foil.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/strip-1.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/strip-2.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/strip-3.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/train-dark.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/strip-4.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/train.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/crest-silver3.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:15] "GET /img/player-omah.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:16] "GET /img/leather-white.webp HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:16] "GET /img/crest-silver-soft.png HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:16] "GET /img/omah-lay-performing.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:16] "GET /img/tropical-islands.jpg HTTP/1.1" 200 -
+::1 - - [16/Dec/2026 20:26:16] code 404, message File not found
+::1 - - [16/Dec/2026 20:26:16] "GET /favicon.ico HTTP/1.1" 404 -
