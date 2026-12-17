@@ -31,10 +31,10 @@ background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#eef0f2 55%,#e3e6e9 100
 .clouds{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .cl{position:absolute;height:auto;filter:drop-shadow(0 5px 12px rgba(90,100,120,.10));will-change:transform;animation-name:drift;animation-timing-function:linear;animation-iteration-count:infinite;animation-play-state:paused}
 html.js .go .cl{animation-play-state:running}
-.cl1{width:132px;top:9%;right:-160px;opacity:.95;animation-duration:22s;animation-delay:.2s}
-.cl2{width:84px;top:24%;right:-110px;opacity:.85;animation-duration:30s;animation-delay:1.1s}
-.cl3{width:62px;top:3.5%;right:-90px;opacity:.75;animation-duration:36s;animation-delay:2s}
-.cl4{width:104px;top:30%;right:-130px;opacity:.6;animation-duration:28s;animation-delay:1.5s}
+.cl1{width:132px;top:9%;right:-160px;opacity:.95;animation-duration:22s;animation-delay:-5s}
+.cl2{width:84px;top:24%;right:-110px;opacity:.85;animation-duration:30s;animation-delay:-2.5s}
+.cl3{width:62px;top:3.5%;right:-90px;opacity:.75;animation-duration:36s;animation-delay:-9s}
+.cl4{width:104px;top:30%;right:-130px;opacity:.6;animation-duration:28s;animation-delay:-1.5s}
 @keyframes drift{to{transform:translateX(calc(-100vw - 360px))}}
 .no-js .cl{animation-name:none}.no-js .cl1{right:auto;left:-22px}.no-js .cl2{right:-10px}.no-js .cl3{right:44%}.no-js .cl4{right:auto;left:-40px}
 @media (prefers-reduced-motion:reduce){.cl{animation-play-state:paused!important}.cl1{right:auto;left:-22px}.cl2{right:-10px}.cl3{right:44%}.cl4{right:auto;left:-40px}}
@@ -303,14 +303,14 @@ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .3
 /* shiny pearly white-silver foil (neutral, no iridescence) with a specular band that travels with the sway, in sync with the cover glare */
 .front{--fx:50%}
 .front .foil{color:transparent;-webkit-text-fill-color:transparent;
- background-image:linear-gradient(112deg,rgba(255,255,255,0) calc(var(--fx) - 17%),rgba(255,255,255,.98) var(--fx),rgba(255,255,255,0) calc(var(--fx) + 17%)),linear-gradient(168deg,#f4f5f6 0%,#a6abb1 20%,#e9eaec 38%,#b9bdc2 56%,#8f949a 72%,#d8dadd 88%,#a9adb3 100%);
+ background-image:linear-gradient(98deg,rgba(255,255,255,0) calc(var(--fx) - 15%),rgba(255,255,255,.98) var(--fx),rgba(255,255,255,0) calc(var(--fx) + 15%)),linear-gradient(168deg,#f4f5f6 0%,#a6abb1 20%,#e9eaec 38%,#b9bdc2 56%,#8f949a 72%,#d8dadd 88%,#a9adb3 100%);
  -webkit-background-clip:text;background-clip:text;
  filter:drop-shadow(-.5px -.6px .5px rgba(78,72,64,.42)) drop-shadow(.6px .8px .4px rgba(255,255,255,.95))}
 .front .crest-wrap{position:relative;display:block;width:118px;line-height:0}
 .front .crest-wrap .f-crest{display:block;width:100%;filter:drop-shadow(-.5px -.6px .45px rgba(78,72,64,.38)) drop-shadow(.6px .8px .4px rgba(255,255,255,.95))}
 .front .crest-wrap .cfoil{position:absolute;inset:0;pointer-events:none;
  -webkit-mask:url(img/crest-silver-soft.png) center/contain no-repeat;mask:url(img/crest-silver-soft.png) center/contain no-repeat;
- background:linear-gradient(112deg,rgba(255,255,255,0) calc(var(--fx) - 20%),rgba(255,255,255,.92) var(--fx),rgba(255,255,255,0) calc(var(--fx) + 20%))}
+ background:linear-gradient(98deg,rgba(255,255,255,0) calc(var(--fx) - 15%),rgba(255,255,255,.92) var(--fx),rgba(255,255,255,0) calc(var(--fx) + 15%))}
 </style>
 </head>
 <body class="locked">
@@ -581,6 +581,13 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
   const intro = document.getElementById("intro"), pp = document.getElementById("pp");
   const tilt = document.getElementById("tilt"), sheen = document.querySelector(".front .sheen"), glare = document.querySelector(".front .sheen i");
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+  let foilGeom = null;
+  function measureFoil(front){
+    const fr = front.getBoundingClientRect(); if (!fr.width) return [];
+    const g = [];
+    front.querySelectorAll(".foil, .cfoil").forEach(e => { const r = e.getBoundingClientRect(); const w = r.width / fr.width; if (w > 0) g.push({ el: e, left: (r.left - fr.left) / fr.width, w: w }); });
+    return g;
+  }
 
   // 1. tilt (one rAF loop drives idle sway + drag tilt, so nothing jumps when states change)
   let tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, moved = false, idleTimer = null;
@@ -606,7 +613,12 @@ if (new URLSearchParams(location.search).has("static")) document.querySelectorAl
     }
     curX = x; curY = y;
     tilt.style.transform = "rotateX(" + x.toFixed(3) + "deg) rotateY(" + y.toFixed(3) + "deg)";
-    const frontEl = glare && glare.closest(".front"); if (frontEl) frontEl.style.setProperty("--fx", (50 + y * 7.5).toFixed(1) + "%");
+    const frontEl = glare && glare.closest(".front");
+    if (frontEl) {
+      if (!foilGeom || !foilGeom.length) foilGeom = measureFoil(frontEl);
+      const L = 0.5 + y * 0.075; // shared light position across the whole cover
+      for (const g of foilGeom) { frontEl && g.el.style.setProperty("--fx", (((L - g.left) / g.w) * 100).toFixed(1) + "%"); }
+    }
     if (glare) { glare.style.transform = "translate3d(" + (y * 6.0).toFixed(2) + "%," + (-x * 8.0).toFixed(2) + "%,0)"; glare.style.opacity = (0.36 + 0.10 * Math.cos((swayPhase / 7000) * Math.PI * 2) - 0.008 * y).toFixed(3); }
     rafId = requestAnimationFrame(tick);
   }
